@@ -38,10 +38,12 @@ Membership on Patreon directly funds development of free music tools and open ha
 
 ## Development
 
-Built with [Next.js](https://nextjs.org/) and [Tailwind CSS](https://tailwindcss.com/).
+**Production** is hosted on **Relay** (`clevertree.net`) via CleverScript hooks (see `.relay.yaml`).
+
+The `app/` Next.js tree is legacy. Vercel builds a **static** mirror from `public/` (see `vercel.json`) for preview/CI — it is not the live origin.
 
 ```bash
+# Playwright landmark checks against a Relay SSR fixture
 npm install
-npm run dev     # dev server on http://localhost:3000
-npm run build   # production build
+npm run test:e2e
 ```
