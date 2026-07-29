@@ -10,8 +10,21 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://clevertree.net'),
   title: 'Ari Asulin | Full Stack Developer',
-  description: 'The personal website and resume of Ari Asulin, a full stack developer with 18+ years of experience.',
+  description:
+    'The personal website and resume of Ari Asulin, a full stack developer with 18+ years of experience.',
+  alternates: {
+    canonical: 'https://clevertree.net/',
+  },
+  openGraph: {
+    title: 'Ari Asulin | Full Stack Developer',
+    description:
+      'The personal website and resume of Ari Asulin, a full stack developer with 18+ years of experience.',
+    url: 'https://clevertree.net/',
+    siteName: 'CleverTree',
+    type: 'website',
+  },
 }
 
 export const viewport: Viewport = {
