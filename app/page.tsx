@@ -108,7 +108,7 @@ export default function Home() {
                         />
                         <ProjectItem
                             name="Clevertree Chat"
-                            description="Standing debates on a page: people post original points; batch SI files perspectives, pairs counters, and keeps the map fair — no winners, no sides."
+                            description="Standing debates on a page: people post original points; batch SI (Groq/Bedrock/peers) files perspectives, pairs counters, and keeps the map fair — no winners, no sides."
                             github="https://github.com/paradigm-threat/clevertree-chat"
                             website="https://clevertree.chat"
                             status="active"

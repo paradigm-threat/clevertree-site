@@ -80,7 +80,9 @@ export default function Home(props) {
       <div className="ct-container">
         <Section title="Try the embeds">
           <p className="ct-muted" style={{ marginTop: 0, marginBottom: '1rem' }}>
-            Clevertree Chat mounts on any page: the channel follows this site’s path (domain is where it’s embedded). SongWalker shows the music UI; SNESology is the same engine.
+            {
+              "Clevertree Chat mounts on any page: the channel follows this site's path (domain is where it's embedded). SongWalker shows the music UI; SNESology is the same engine."
+            }
           </p>
           <div className="ct-embed-stack">
             <div className="ct-embed-panel">
@@ -168,7 +170,7 @@ export default function Home(props) {
         </Section>
 
         <footer className="ct-muted ct-footer">
-          <p style={{ margin: 0 }}>© {year} Clevertree LLC. Built with CleverScript on Relay.</p>
+          <p style={{ margin: 0 }}>{`© ${year} Clevertree LLC. Built with CleverScript on Relay.`}</p>
         </footer>
       </div>
     </main>
