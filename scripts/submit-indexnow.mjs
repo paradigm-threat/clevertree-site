@@ -1,40 +1,25 @@
 #!/usr/bin/env node
-/**
- * Submit public sitemap URLs to IndexNow (Bing / partners).
- *
- * Usage:
- *   node scripts/submit-indexnow.mjs
- *   INDEXNOW_BASE_URL=https://example.com node scripts/submit-indexnow.mjs
- */
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
-const publicDir = join(root, "public");
-const baseUrl = (process.env.INDEXNOW_BASE_URL || "https://clevertree.net").replace(
-  /\/$/,
-  "",
-);
+const baseUrl = (process.env.INDEXNOW_BASE_URL || "https://clevertree.net").replace(/\/$/, "");
 const host = new URL(baseUrl).host;
 
 function findKey() {
   if (process.env.INDEXNOW_KEY) return process.env.INDEXNOW_KEY;
-  const match = readdirSync(publicDir).find((name) =>
-    /^[a-f0-9]{32}\.txt$/i.test(name),
-  );
-  if (!match) {
-    throw new Error(
-      "No IndexNow key file in public/ (expected 32-hex .txt). Set INDEXNOW_KEY.",
-    );
+  for (const dir of [root, join(root, "public")]) {
+    if (!existsSync(dir)) continue;
+    const match = readdirSync(dir).find((name) => /^[a-f0-9]{32}\.txt$/i.test(name));
+    if (!match) continue;
+    const key = match.replace(/\.txt$/i, "");
+    const body = readFileSync(join(dir, match), "utf8").trim();
+    if (body !== key) throw new Error(`Key file ${match} content mismatch.`);
+    return key;
   }
-  const key = match.replace(/\.txt$/i, "");
-  const body = readFileSync(join(publicDir, match), "utf8").trim();
-  if (body !== key) {
-    throw new Error(`Key file ${match} content does not match filename.`);
-  }
-  return key;
+  throw new Error("No IndexNow key file in repo root or public/.");
 }
 
 async function loadUrls() {
@@ -44,51 +29,22 @@ async function loadUrls() {
   const xml = await res.text();
   const bare = host.replace(/^www\./, "");
   const allowed = new Set([host, bare, `www.${bare}`]);
-  const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((m) =>
-    m[1].trim(),
-  );
-  if (!urls.length) throw new Error(`No <loc> entries in ${sitemapUrl}`);
-  return urls.filter((u) => {
-    try {
-      return allowed.has(new URL(u).host);
-    } catch {
-      return false;
-    }
-  });
+  return [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
+    .map((m) => m[1].trim())
+    .filter((u) => {
+      try { return allowed.has(new URL(u).host); } catch { return false; }
+    });
 }
 
-async function main() {
-  const key = findKey();
-  const keyLocation = `${baseUrl}/${key}.txt`;
-  const urlList = await loadUrls();
-  if (!urlList.length) throw new Error(`No same-host URLs in sitemap for ${host}`);
-
-  const endpoint =
-    process.env.INDEXNOW_ENDPOINT || "https://api.indexnow.org/indexnow";
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({ host, key, keyLocation, urlList }),
-  });
-  const text = await res.text();
-  console.log(
-    JSON.stringify(
-      {
-        ok: res.ok,
-        status: res.status,
-        host,
-        keyLocation,
-        urlCount: urlList.length,
-        response: text.slice(0, 500) || null,
-      },
-      null,
-      2,
-    ),
-  );
-  if (![200, 202].includes(res.status)) process.exit(1);
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+const key = findKey();
+const keyLocation = `${baseUrl}/${key}.txt`;
+const urlList = await loadUrls();
+if (!urlList.length) throw new Error(`No same-host URLs for ${host}`);
+const res = await fetch(process.env.INDEXNOW_ENDPOINT || "https://api.indexnow.org/indexnow", {
+  method: "POST",
+  headers: { "Content-Type": "application/json; charset=utf-8" },
+  body: JSON.stringify({ host, key, keyLocation, urlList }),
 });
+const text = await res.text();
+console.log(JSON.stringify({ ok: res.ok, status: res.status, host, keyLocation, urlCount: urlList.length, response: text.slice(0, 500) || null }, null, 2));
+if (![200, 202].includes(res.status)) process.exit(1);
