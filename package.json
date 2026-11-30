@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "test:e2e": "playwright test",
-    "test:e2e:landmarks": "playwright test e2e/clevertree-landmarks.spec.ts"
+    "test:e2e:landmarks": "playwright test e2e/clevertree-landmarks.spec.ts",
+    "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1"
