@@ -10,12 +10,12 @@
   var SCRIPTS = [
     API_BASE + '/fronts/room/context-tags.js',
     API_BASE + '/fronts/room/channel-route.js',
-    API_BASE + '/fronts/room/clevertree-room.js?v=chatif1',
-    API_BASE + '/fronts/room/chat-launcher.js?v=chatif1',
+    API_BASE + '/fronts/room/clevertree-room.js?v=chatif2',
+    API_BASE + '/fronts/room/chat-launcher.js?v=chatif2',
   ]
   var CSS = [
     API_BASE + '/fronts/room/tokens.css',
-    API_BASE + '/fronts/room/clevertree-room.css?v=chatif1',
+    API_BASE + '/fronts/room/clevertree-room.css?v=chatif2',
   ]
 
   function ensureCss() {
