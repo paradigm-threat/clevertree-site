@@ -1,0 +1,45 @@
+{
+  "title": "Clevertree | Public AI/SI utility, education first",
+  "description": "Clevertree is forming a nonprofit for free public AI/SI access. Explore QuizGate, forever-free Android education, and the Relay network behind the vision.",
+  "canonical": "https://clevertree.net/",
+  "og": {
+    "title": "Clevertree — Intelligence as a public utility",
+    "description": "Our goal: AI/SI free for the public forever. Education first. Explore QuizGate and the Relay mesh.",
+    "type": "website",
+    "url": "https://clevertree.net/",
+    "image": "https://clevertree.net/assets/og-social.png",
+    "image_width": 1200,
+    "image_height": 630,
+    "image_alt": "Concept illustration of a shared network connecting education, conversations, investigation and work."
+  },
+  "faq_topics": [
+    {
+      "question": "Is Clevertree a nonprofit today?",
+      "answer": "No. Clevertree LLC, based in Georgia, ships products today. A broader nonprofit public-utility effort is being formed; a separate educational nonprofit is planned for QuizGate."
+    },
+    {
+      "question": "What does public utility mean here?",
+      "answer": "The goal is free access to public SI channels, with fees only for private use. This is a vision for access, not a claim of an existing city-scale utility."
+    },
+    {
+      "question": "Is QuizGate free?",
+      "answer": "Yes. QuizGate is a forever-free Android education app with no ads or in-app purchases."
+    },
+    {
+      "question": "Who controls the AI/SI used with QuizGate?",
+      "answer": "The endpoint agent is up to you: SI, ordinary AI (such as Grok or ChatGPT, as examples only), or human intelligence—a parent curating by hand without a bot. Clevertree makes the lock, curricula and MCP connection possible; it does not run the agent. Parents retain every decision. Bot compatibility and free-tier limits vary."
+    },
+    {
+      "question": "What is Relay?",
+      "answer": "Relay links individual networks in real time through WebSockets, supporting public channels, tips and apps on a shared backbone."
+    },
+    {
+      "question": "Why is inference capacity important?",
+      "answer": "Limited competition among inference backends is a major cost barrier. We are seeking nonprofit partnerships and capacity, not promising unlimited free compute."
+    },
+    {
+      "question": "Why do we say AI/SI?",
+      "answer": "AI/SI introduces the idea; SI is our shorter preferred label, not an AGI claim or a requirement. Parents choose how to curate."
+    }
+  ]
+}

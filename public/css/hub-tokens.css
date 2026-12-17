@@ -1,0 +1,18 @@
+:root {
+  --navy: #183C56;
+  --ink: #142F43;
+  --muted: #456276;
+  --paper: #F5F9FC;
+  --white: #FFFFFF;
+  --sky: #E5F0F5;
+  --line: #B7CEDC;
+  --teal: #287A70;
+  --action: #185B58;
+  --sun: #FFD166;
+  --focus: #A33D21;
+  --font: Lato, Inter, Arial, sans-serif;
+  --section: clamp(64px, 8vw, 112px);
+  --container: 1200px;
+  --radius: 24px;
+  --motion: 160ms;
+}

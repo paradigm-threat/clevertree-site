@@ -1,6 +1,6 @@
-name: "CleverTree"
+name: "Clevertree"
 version: "1.0.0"
-description: "Ari Asulin — full stack developer portfolio (18+ years). CleverScript on Relay."
+description: "Clevertree is forming a nonprofit for free public AI/SI access. Explore QuizGate, forever-free Android education, and the Relay network behind the vision."
 # Prefer a single public origin for crawlers and share cards.
 canonical: "https://clevertree.net/"
 client:

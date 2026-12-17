@@ -1,0 +1,29 @@
+{
+  "name": "Clevertree",
+  "short_name": "Clevertree",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-navy-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#183C56",
+  "background_color": "#F5F9FC",
+  "display": "standalone",
+  "start_url": "/",
+  "description": "Public AI/SI utility \u2014 education first"
+}
