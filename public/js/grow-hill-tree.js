@@ -609,12 +609,18 @@ function buildTreeModel(opts) {
     minX -= leafReach;
     maxX += leafReach;
     minY -= leafReach;
-    const roomW = VW - VIEW_PAD * 2;
-    const roomH = VH - VIEW_PAD * 2;
+    const viewPad = options.viewPad != null ? Number(options.viewPad) : VIEW_PAD;
+    const pad = Number.isFinite(viewPad) && viewPad >= 0 ? viewPad : VIEW_PAD;
+    const roomW = VW - pad * 2;
+    const roomH = VH - pad * 2;
     const bw = Math.max(1, maxX - minX);
     const bh = Math.max(1, maxY - minY);
-    const scale = Math.min(1, roomW / bw, roomH / bh);
-    if (scale >= 0.995) return;
+    // Default only shrinks to fit. Hero passes fillView to scale up into the box.
+    const fillView = options.fillView === true;
+    const scale = fillView
+      ? Math.min(roomW / bw, roomH / bh)
+      : Math.min(1, roomW / bw, roomH / bh);
+    if (Math.abs(scale - 1) < 0.005) return;
     function mapX(x) {
       return TRUNK_X + (x - TRUNK_X) * scale;
     }
