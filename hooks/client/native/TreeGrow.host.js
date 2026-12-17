@@ -6,12 +6,12 @@
 (function (global) {
   'use strict'
 
-  var GROW_SRC = '/js/grow-hill-tree.js?v=hero2'
+  var GROW_SRC = '/js/grow-hill-tree.js?v=hero3'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
   // Bump when sizing logic changes so a later tip host can replace a
   // gateway-pinned older TreeGrow.host.js that already defined the element.
-  var HOST_VER = 10
+  var HOST_VER = 11
   // grow-hill-tree.js virtual canvas aspect (TREE_VW / TREE_VH)
   var ASPECT = 520 / 400
 
