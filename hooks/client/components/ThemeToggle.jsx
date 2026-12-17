@@ -19,9 +19,10 @@ function resolveTheme() {
 }
 
 /**
- * Theme toggle — disabled until `isClientLive()` (post-hydrate).
- * Appearance is driven by relay-runtime `getCurrentTheme` / `setCurrentTheme`
- * (session YAML + forced CSS + host `html.light`/`html.dark` sync).
+ * Theme toggle — SSR starts disabled; `pt-client-only` lets relay-runtime
+ * enable the button after soft hydrate (SSR shell is kept, so isClientLive
+ * re-renders do not replace this node). Do not close over isClientLive in
+ * onClick — that would stay false from the first hydrate pass forever.
  */
 export default function ThemeToggle() {
   const live = isClientLive() === true
@@ -32,12 +33,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       id="ct-theme-toggle"
-      className="ct-icon-btn"
+      className="ct-icon-btn pt-client-only"
       title={live ? 'Toggle theme' : 'Theme toggle available after page loads'}
       disabled={!live}
       dataTheme={next}
       onClick={() => {
-        if (!live) return
         setCurrentTheme(next)
       }}
     >
