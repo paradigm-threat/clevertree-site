@@ -127,7 +127,7 @@ const copy = {
   loop2d: 'Work toward next-day improvements',
   loop3: '03 ·',
   loop3t: 'Repeat',
-  loop3d: 'Keep learning with feedback',
+  loop3d: 'Keep learning with daily feedback',
   whyLink: 'Read the short language note',
   tryEmbed: 'Try Chat embed',
   songwalker: 'SongWalker',
