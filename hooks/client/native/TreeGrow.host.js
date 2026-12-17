@@ -9,6 +9,8 @@
   var GROW_SRC = '/js/grow-hill-tree.js'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
+  // grow-hill-tree.js virtual canvas aspect (TREE_VW / TREE_VH)
+  var ASPECT = 520 / 400
 
   function loadGrowScript(done) {
     if (typeof global.growHillTree === 'function') {
@@ -74,9 +76,20 @@
     return 'figure'
   }
 
-  function ensureCanvas(host) {
-    // Figure is flex + align-items:center (shrink-wrap). Use a real px box so
-    // growHillTree does not measure a ~0-width host.
+  function viewportHeight() {
+    try {
+      var h = global.innerHeight || 0
+      if (h > 80) return h
+      if (global.document && global.document.documentElement) {
+        h = global.document.documentElement.clientHeight || 0
+      }
+      return h > 80 ? h : 800
+    } catch (e) {
+      return 800
+    }
+  }
+
+  function measureBox(host) {
     var kind = sizeKind(host)
     var parent = host.parentElement
     var pw = parent && parent.clientWidth ? parent.clientWidth : 0
@@ -86,23 +99,43 @@
       box = 120
       height = 120
     } else if (kind === 'hero') {
-      box = pw > 80 ? Math.min(pw, 340) : 300
-      height = 280
+      // Fill the hero column; height tracks the viewport so the tree reads
+      // as a landscape focal point on desktop and mobile Chromium alike.
+      var vh = viewportHeight()
+      height = Math.round(Math.min(vh * 0.58, 680))
+      if (height < 300) height = 300
+      var wantW = Math.round(height * ASPECT)
+      if (pw > 40) {
+        box = Math.min(pw, Math.max(wantW, Math.round(pw * 0.92)))
+        // If the column is narrower than aspect, keep height in proportion.
+        if (box < wantW) {
+          height = Math.max(300, Math.round(box / ASPECT))
+        }
+      } else {
+        box = wantW
+      }
     } else {
       box = pw > 80 ? Math.min(pw, 400) : 360
       height = 220
     }
+    return { kind: kind, box: box, height: height }
+  }
+
+  function ensureCanvas(host) {
+    var m = measureBox(host)
     host.style.display = 'block'
     host.style.boxSizing = 'border-box'
-    host.style.width = box + 'px'
+    host.style.width = m.box + 'px'
     host.style.maxWidth = '100%'
-    host.style.height = height + 'px'
-    if (kind === 'logo') {
+    host.style.height = m.height + 'px'
+    host.style.minHeight = m.kind === 'hero' ? '300px' : ''
+    if (m.kind === 'logo') {
       host.style.minWidth = '96px'
       host.style.flexShrink = '0'
     }
-    if (kind === 'hero') {
-      host.style.marginLeft = 'auto'
+    if (m.kind === 'hero') {
+      host.style.minWidth = '0'
+      host.style.marginLeft = '0'
       host.style.marginRight = 'auto'
       host.style.flexShrink = '0'
     }
@@ -116,29 +149,83 @@
     }
     canvas.style.display = 'block'
     canvas.style.width = '100%'
-    canvas.style.height = height + 'px'
+    canvas.style.height = '100%'
+    canvas.style.minHeight = m.kind === 'hero' ? '300px' : ''
+    host._ctTreeBox = m.box + 'x' + m.height
     return canvas
+  }
+
+  function stopGrow(canvas) {
+    if (!canvas) return
+    if (typeof canvas._growStop === 'function') {
+      try {
+        canvas._growStop()
+      } catch (e) {}
+    }
+    canvas._ctGrowStarted = false
+  }
+
+  function attachResize(host) {
+    if (!host || host._ctTreeResizeBound) return
+    host._ctTreeResizeBound = true
+    var timer = null
+    var onResize = function () {
+      if (timer) global.clearTimeout(timer)
+      timer = global.setTimeout(function () {
+        timer = null
+        if (!host.isConnected) return
+        var m = measureBox(host)
+        var next = m.box + 'x' + m.height
+        if (next !== (host._ctTreeBox || '')) {
+          bootHost(host)
+        }
+      }, 120)
+    }
+    try {
+      if (typeof global.ResizeObserver === 'function') {
+        var ro = new global.ResizeObserver(onResize)
+        var parent = host.parentElement
+        if (parent) ro.observe(parent)
+        else ro.observe(host)
+        host._ctTreeRo = ro
+      }
+    } catch (e) {}
+    try {
+      global.addEventListener('resize', onResize)
+      host._ctTreeWinResize = onResize
+    } catch (e2) {}
   }
 
   function bootHost(host) {
     if (!host) return
-    var kind = sizeKind(host)
-    var canvas = ensureCanvas(host)
-    if (canvas._ctGrowStarted && canvas.width > 40) {
-      // Tip host may load after a cached host already started a tiny figure canvas.
-      if (!(kind === 'hero' && (canvas.height < 260 || host.clientHeight < 260))) {
-        return
-      }
-      if (typeof canvas._growStop === 'function') {
-        try {
-          canvas._growStop()
-        } catch (e) {}
-      }
+    var m = measureBox(host)
+    var nextKey = m.box + 'x' + m.height
+    var prevKey = host._ctTreeBox || ''
+    var canvas = host.querySelector('canvas')
+    // Skip only when grow already matches the measured layout box.
+    if (
+      canvas &&
+      canvas._ctGrowStarted &&
+      canvas.width > 40 &&
+      prevKey === nextKey
+    ) {
+      attachResize(host)
+      return
     }
-    canvas._ctGrowStarted = false
+    if (canvas && canvas._ctGrowStarted) {
+      stopGrow(canvas)
+    }
+    canvas = ensureCanvas(host)
     host.setAttribute('data-ct-tree-upgraded', '1')
+    attachResize(host)
     loadGrowScript(function () {
       var run = function () {
+        // Re-measure after layout; soft hydrate / flex can change parent width.
+        var again = measureBox(host)
+        var key = again.box + 'x' + again.height
+        if (host._ctTreeBox !== key) {
+          canvas = ensureCanvas(host)
+        }
         startGrow(canvas)
       }
       if (global.requestAnimationFrame) {
@@ -202,11 +289,15 @@
         }
         disconnectedCallback() {
           var canvas = this.querySelector('canvas')
-          if (canvas && typeof canvas._growStop === 'function') {
-            try {
-              canvas._growStop()
-            } catch (e) {}
-          }
+          stopGrow(canvas)
+          try {
+            if (this._ctTreeRo) this._ctTreeRo.disconnect()
+          } catch (e) {}
+          try {
+            if (this._ctTreeWinResize) {
+              global.removeEventListener('resize', this._ctTreeWinResize)
+            }
+          } catch (e2) {}
         }
       },
     )
