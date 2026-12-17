@@ -1180,6 +1180,7 @@ function forestAlternationCatalog() {
 }
 
 if (typeof window !== "undefined") {
+  window.__ctGrowHillVer = 6;
   window.growHillTree = growHillTree;
   window.buildTreeModel = buildTreeModel;
   window.paintTreeModel = paintTreeModel;
