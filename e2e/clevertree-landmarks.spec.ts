@@ -10,12 +10,18 @@ import fs from 'fs'
 const FIXTURE = path.join(__dirname, 'fixtures', 'ssr-home.html')
 
 test.describe('Clevertree hub landmarks', () => {
-  test('fixture includes SEO title and canonical', () => {
+  test('fixture includes SEO title, description, and canonical', () => {
     const html = fs.readFileSync(FIXTURE, 'utf8')
-    expect(html).toContain('<title>Clevertree | Public AI/SI utility, education first</title>')
+    expect(html).toContain('<title>Clevertree | Public AI and SI utility, education first</title>')
+    expect(html).toContain('name="description"')
+    expect(html).toContain('free public AI and SI access')
     expect(html).toContain('rel="canonical" href="https://clevertree.net/"')
     expect(html).toContain('og:image')
     expect(html).toContain('/assets/og-social.png')
+    // CleverScript-safe wording: no slash-joined AISI corruption target
+    expect(html).not.toContain('AISI')
+    expect(html).not.toContain('Intelligenceas')
+    expect(html).toContain('AI and SI')
   })
 
   test('no-JS shows hub landmarks', async ({ browser }) => {
@@ -28,7 +34,7 @@ test.describe('Clevertree hub landmarks', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Intelligence as a public utility.' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Learning earns screen time.' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Networks that work together.' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Why we say AI/SI.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Why we say AI and SI.' })).toBeVisible()
     await expect(page.getByRole('link', { name: /Explore QuizGate/ }).first()).toBeVisible()
     await expect(page.getByRole('link', { name: 'Résumé' })).toBeVisible()
     // Embeds are not first-paint iframes
@@ -80,7 +86,8 @@ test.describe('Clevertree hub landmarks', () => {
     await page.goto('/ssr-home.html')
     await expect(page.getByText('Is Clevertree a nonprofit today?')).toBeVisible()
     await expect(page.getByText('endpoint agent is up to you', { exact: false }).first()).toBeVisible()
-    await expect(page.locator('#why-si')).toContainText('AI/SI')
+    await expect(page.locator('#why-si')).toContainText('AI and SI')
+    await expect(page.locator('#why-si')).not.toContainText('AISI')
     await context.close()
   })
 })
