@@ -97,7 +97,7 @@ themes:
         alignItems: "flex-end"
         order: "0"
         paddingBottom: "2vh"
-        minHeight: "min(58vh, 680px)"
+        minHeight: "min(68vh, 760px)"
       ".ct-hero-copy":
         display: "flex"
         flexDirection: "column"
@@ -371,10 +371,10 @@ themes:
         flexShrink: "0"
       ".ct-tree-hero":
         # !important beats gateway-pinned TreeGrow.host inline 340×280 boxes.
-        height: "min(58vh, 680px) !important"
+        height: "min(68vh, 760px) !important"
         width: "100% !important"
         minWidth: "0 !important"
-        minHeight: "300px !important"
+        minHeight: "320px !important"
         maxWidth: "100% !important"
         flexShrink: "0"
         cursor: "pointer"
@@ -399,10 +399,10 @@ themes:
         minWidth: "96px"
         maxWidth: "120px"
       "ct-tree-grow.ct-tree-hero":
-        height: "min(58vh, 680px) !important"
+        height: "min(68vh, 760px) !important"
         width: "100% !important"
         minWidth: "0 !important"
-        minHeight: "300px !important"
+        minHeight: "320px !important"
         maxWidth: "100% !important"
         backgroundColor: "transparent"
       "ct-tree-grow canvas":

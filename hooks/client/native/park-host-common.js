@@ -134,8 +134,8 @@
         : 800)
     } catch (e) {}
     if (!(vh > 80)) vh = 800
-    var h = Math.round(Math.min(vh * 0.58, 680))
-    return h < 300 ? 300 : h
+    var h = Math.round(Math.min(vh * 0.68, 760))
+    return h < 320 ? 320 : h
   }
 
   function forceHeroTreeBox() {
@@ -227,7 +227,7 @@
       return
     }
     var s = global.document.createElement('script')
-    s.src = '/js/grow-hill-tree.js?v=hero3'
+    s.src = '/js/grow-hill-tree.js?v=hero4'
     s.setAttribute('data-ct-grow-hill-tree', '1')
     s.onload = function () {
       if (typeof done === 'function') done()
