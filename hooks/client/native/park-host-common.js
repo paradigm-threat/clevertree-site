@@ -182,11 +182,12 @@
         canvas.style.setProperty('height', '100%', 'important')
         canvas.style.setProperty('min-height', Math.min(300, h) + 'px', 'important')
       } catch (e2) {}
-      // Restart grow when the painted buffer is still the tiny 340×280 figure
-      // or when width overflowed the column.
+      // Restart when undersized, overflowing, or not yet grown with fillView
+      // (an older unversioned grow-hill-tree.js may have started first).
       var tooSmall = canvas.height > 0 && canvas.height < h - 40
       var tooWide = canvas.clientWidth > pw + 24
-      if (tooSmall || tooWide || host.clientHeight + 24 < h) {
+      var needFill = host._ctTreeFillView !== 1
+      if (tooSmall || tooWide || needFill || host.clientHeight + 24 < h) {
         try {
           if (typeof canvas._growStop === 'function') canvas._growStop()
         } catch (e3) {}
@@ -205,6 +206,7 @@
               viewPad: 10,
             })
             canvas._ctGrowStarted = true
+            host._ctTreeFillView = 1
           } catch (e4) {}
         }
       }
@@ -212,7 +214,8 @@
   }
 
   function ensureGrowScript(done) {
-    if (typeof global.growHillTree === 'function') {
+    // Tip grow script with fillView — replace a stale unversioned copy if needed.
+    if (typeof global.growHillTree === 'function' && global.__ctGrowHillVer === 6) {
       if (typeof done === 'function') done()
       return
     }
@@ -229,7 +232,7 @@
       return
     }
     var s = global.document.createElement('script')
-    s.src = '/js/grow-hill-tree.js?v=hero5'
+    s.src = '/js/grow-hill-tree.js?v=hero6'
     s.setAttribute('data-ct-grow-hill-tree', '1')
     s.onload = function () {
       if (typeof done === 'function') done()
