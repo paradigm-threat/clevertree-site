@@ -6,7 +6,7 @@
 (function (global) {
   'use strict'
 
-  var GROW_SRC = '/js/grow-hill-tree.js?v=hero4'
+  var GROW_SRC = '/js/grow-hill-tree.js?v=hero5'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
   // Bump when sizing logic changes so a later tip host can replace a
@@ -67,6 +67,8 @@
       branchiness: 0.55,
       clickable: true,
       shade: true,
+      fillView: true,
+      viewPad: 10,
     })
   }
 

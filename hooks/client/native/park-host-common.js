@@ -201,6 +201,8 @@
               branchiness: 0.55,
               clickable: true,
               shade: true,
+              fillView: true,
+              viewPad: 10,
             })
             canvas._ctGrowStarted = true
           } catch (e4) {}
@@ -227,7 +229,7 @@
       return
     }
     var s = global.document.createElement('script')
-    s.src = '/js/grow-hill-tree.js?v=hero4'
+    s.src = '/js/grow-hill-tree.js?v=hero5'
     s.setAttribute('data-ct-grow-hill-tree', '1')
     s.onload = function () {
       if (typeof done === 'function') done()
