@@ -125,8 +125,89 @@
       }
     }
   }
+
+  function heroTreeHeightPx() {
+    var vh = 800
+    try {
+      vh = global.innerHeight || (global.document && global.document.documentElement
+        ? global.document.documentElement.clientHeight
+        : 800)
+    } catch (e) {}
+    if (!(vh > 80)) vh = 800
+    var h = Math.round(Math.min(vh * 0.58, 680))
+    return h < 300 ? 300 : h
+  }
+
+  function forceHeroTreeBox() {
+    if (!global.document) return
+    var nodes = global.document.querySelectorAll(
+      'ct-tree-grow.ct-tree-hero, .ct-tree-canvas.ct-tree-hero, [data-relay-park-native="ct-tree-grow"][data-size="hero"]',
+    )
+    var h = heroTreeHeightPx()
+    for (var i = 0; i < nodes.length; i++) {
+      var host = nodes[i]
+      try {
+        host.style.setProperty('display', 'block', 'important')
+        host.style.setProperty('box-sizing', 'border-box', 'important')
+        host.style.setProperty('width', '100%', 'important')
+        host.style.setProperty('max-width', '100%', 'important')
+        host.style.setProperty('height', h + 'px', 'important')
+        host.style.setProperty('min-height', '300px', 'important')
+        host.style.setProperty('margin-left', '0', 'important')
+        host.style.setProperty('margin-right', 'auto', 'important')
+      } catch (e1) {}
+      var canvas = host.querySelector('canvas')
+      if (!canvas) continue
+      try {
+        canvas.style.setProperty('display', 'block', 'important')
+        canvas.style.setProperty('width', '100%', 'important')
+        canvas.style.setProperty('height', '100%', 'important')
+        canvas.style.setProperty('min-height', '300px', 'important')
+      } catch (e2) {}
+      // Restart grow when the painted buffer is still the tiny 340×280 figure.
+      var tooSmall = canvas.height > 0 && canvas.height < h - 40
+      if (tooSmall || host.clientHeight + 24 < h) {
+        try {
+          if (typeof canvas._growStop === 'function') canvas._growStop()
+        } catch (e3) {}
+        canvas._ctGrowStarted = false
+        if (typeof global.growHillTree === 'function') {
+          try {
+            global.growHillTree(canvas, {
+              duration: 14000,
+              delay: 0,
+              leafPalette: 'aspen',
+              habit: 0.45,
+              branchiness: 0.55,
+              clickable: true,
+              shade: true,
+            })
+            canvas._ctGrowStarted = true
+          } catch (e4) {}
+        }
+      }
+    }
+  }
+
+  function scheduleHeroTreeFix() {
+    forceHeroTreeBox()
+    try {
+      global.setTimeout(forceHeroTreeBox, 200)
+      global.setTimeout(forceHeroTreeBox, 700)
+      global.setTimeout(forceHeroTreeBox, 1800)
+      global.addEventListener('resize', function () {
+        global.setTimeout(forceHeroTreeBox, 100)
+      })
+    } catch (e) {}
+  }
+
   try {
     global.setTimeout(reloadTipHosts, 500)
     global.setTimeout(reloadTipHosts, 1600)
+    if (global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', scheduleHeroTreeFix)
+    } else {
+      scheduleHeroTreeFix()
+    }
   } catch (e) {}
 })(typeof globalThis !== 'undefined' ? globalThis : this)
