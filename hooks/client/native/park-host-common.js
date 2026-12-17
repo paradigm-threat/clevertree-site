@@ -189,12 +189,49 @@
     }
   }
 
+  function ensureGrowScript(done) {
+    if (typeof global.growHillTree === 'function') {
+      if (typeof done === 'function') done()
+      return
+    }
+    var existing = global.document.querySelector('script[data-ct-grow-hill-tree="1"]')
+    if (existing) {
+      var n = 0
+      var t = global.setInterval(function () {
+        n += 1
+        if (typeof global.growHillTree === 'function' || n > 40) {
+          global.clearInterval(t)
+          if (typeof done === 'function') done()
+        }
+      }, 50)
+      return
+    }
+    var s = global.document.createElement('script')
+    s.src = '/js/grow-hill-tree.js?v=hero2'
+    s.setAttribute('data-ct-grow-hill-tree', '1')
+    s.onload = function () {
+      if (typeof done === 'function') done()
+    }
+    s.onerror = function () {
+      if (typeof done === 'function') done()
+    }
+    global.document.head.appendChild(s)
+  }
+
   function scheduleHeroTreeFix() {
-    forceHeroTreeBox()
+    ensureGrowScript(function () {
+      forceHeroTreeBox()
+    })
     try {
-      global.setTimeout(forceHeroTreeBox, 200)
-      global.setTimeout(forceHeroTreeBox, 700)
-      global.setTimeout(forceHeroTreeBox, 1800)
+      global.setTimeout(function () {
+        ensureGrowScript(forceHeroTreeBox)
+      }, 200)
+      global.setTimeout(function () {
+        ensureGrowScript(forceHeroTreeBox)
+      }, 700)
+      global.setTimeout(function () {
+        ensureGrowScript(forceHeroTreeBox)
+      }, 1800)
       global.addEventListener('resize', function () {
         global.setTimeout(forceHeroTreeBox, 100)
       })
