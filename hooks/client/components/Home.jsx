@@ -103,6 +103,36 @@ const copy = {
     'Published libraries: hook-transpiler, jscbridge, md2jsx, themed-styler. Explore the organization on GitHub for project information.',
   buildersEmbeds:
     'Optional embeds load only when you open them - Chat embed, SongWalker, and daily-loop docs linked below.',
+  navEd: 'Education',
+  navRelay: 'Relay',
+  navBuild: 'Our approach',
+  navContact: 'Contact',
+  productQuiz: 'QuizGate',
+  laneChat: 'Clevertree Chat',
+  laneMp: 'MyProblem',
+  laneOs: 'Clever Tree OS',
+  lanePt: 'Paradigm Threat',
+  openChat: 'Open Chat',
+  exploreMp: 'Explore MyProblem',
+  exploreOs: 'Explore ClevOS',
+  explorePt: 'Explore Paradigm Threat',
+  github: 'GitHub',
+  resume: 'Résumé',
+  loop1: '01',
+  loop1t: 'Review',
+  loop1d: 'Anonymous stats and tips',
+  loop2: '02',
+  loop2t: 'Patch',
+  loop2d: 'Work toward next-day improvements',
+  loop3: '03',
+  loop3t: 'Repeat',
+  loop3d: 'Keep learning from feedback',
+  whyLink: 'Read the short language note',
+  tryEmbed: 'Try Chat embed',
+  songwalker: 'SongWalker',
+  qgLoop: 'QuizGate daily loop',
+  mpOps: 'MyProblem daily ops',
+  chatLoop: 'Clevertree Chat daily loop',
 }
 
 export default function Home(props) {
@@ -127,10 +157,10 @@ export default function Home(props) {
             <span aria-hidden="true">.</span>
           </a>
           <nav aria-label="Main navigation">
-            <a href="#education">Education</a>
-            <a href="#relay">Relay</a>
-            <a href="#build">Our approach</a>
-            <a href="#contact">Contact</a>
+            <a href="#education">{copy.navEd}</a>
+            <a href="#relay">{copy.navRelay}</a>
+            <a href="#build">{copy.navBuild}</a>
+            <a href="#contact">{copy.navContact}</a>
           </nav>
           <a className="header-cta" href="https://quizgate.app">
             {copy.explore} <span aria-hidden="true">↗</span>
@@ -197,7 +227,7 @@ export default function Home(props) {
             <div className="feature">
               <div className="feature-copy">
                 <p className="eyebrow">{copy.e02}</p>
-                <p className="product-name">QuizGate</p>
+                <p className="product-name">{copy.productQuiz}</p>
                 <h2>{copy.eH2}</h2>
                 <p className="lead">{copy.eLead}</p>
                 <p className="feature-choice">{copy.eChoice}</p>
@@ -255,34 +285,34 @@ export default function Home(props) {
             <div className="lane-grid" id="ct-projects">
               <article className="lane">
                 <span className="index">{copy.chatIdx}</span>
-                <h3>Clevertree Chat</h3>
+                <h3>{copy.laneChat}</h3>
                 <p>{copy.chatP}</p>
                 <a className="text-link" href="https://clevertree.chat">
-                  Open Chat <span aria-hidden="true">↗</span>
+                  {copy.openChat} <span aria-hidden="true">↗</span>
                 </a>
               </article>
               <article className="lane">
                 <span className="index">{copy.mpIdx}</span>
-                <h3>MyProblem</h3>
+                <h3>{copy.laneMp}</h3>
                 <p>{copy.mpP}</p>
                 <a className="text-link" href="https://myproblem.app">
-                  Explore MyProblem <span aria-hidden="true">↗</span>
+                  {copy.exploreMp} <span aria-hidden="true">↗</span>
                 </a>
               </article>
               <article className="lane">
                 <span className="index">{copy.osIdx}</span>
-                <h3>Clever Tree OS</h3>
+                <h3>{copy.laneOs}</h3>
                 <p>{copy.osP}</p>
                 <a className="text-link" href="https://clevos.app">
-                  Explore ClevOS <span aria-hidden="true">↗</span>
+                  {copy.exploreOs} <span aria-hidden="true">↗</span>
                 </a>
               </article>
               <article className="lane">
                 <span className="index">{copy.ptIdx}</span>
-                <h3>Paradigm Threat</h3>
+                <h3>{copy.lanePt}</h3>
                 <p>{copy.ptP}</p>
                 <a className="text-link" href="https://paradigmthreat.net">
-                  Explore Paradigm Threat <span aria-hidden="true">↗</span>
+                  {copy.explorePt} <span aria-hidden="true">↗</span>
                 </a>
               </article>
             </div>
@@ -296,26 +326,26 @@ export default function Home(props) {
               <h2>{copy.bH2}</h2>
               <p className="lead">{copy.bLead}</p>
               <a className="button outline" href="https://github.com/clevertree">
-                GitHub <span aria-hidden="true">↗</span>
+                {copy.github} <span aria-hidden="true">↗</span>
               </a>
             </div>
             <div className="loop">
               <p className="eyebrow">{copy.loop}</p>
               <ol>
                 <li>
-                  <span>01</span>
-                  <strong>Review</strong>
-                  <small>Anonymous stats and tips</small>
+                  <span>{copy.loop1}</span>
+                  <strong>{copy.loop1t}</strong>
+                  <small>{copy.loop1d}</small>
                 </li>
                 <li>
-                  <span>02</span>
-                  <strong>Patch</strong>
-                  <small>Work toward next-day improvements</small>
+                  <span>{copy.loop2}</span>
+                  <strong>{copy.loop2t}</strong>
+                  <small>{copy.loop2d}</small>
                 </li>
                 <li>
-                  <span>03</span>
-                  <strong>Repeat</strong>
-                  <small>Keep learning from feedback</small>
+                  <span>{copy.loop3}</span>
+                  <strong>{copy.loop3t}</strong>
+                  <small>{copy.loop3d}</small>
                 </li>
               </ol>
             </div>
@@ -330,7 +360,7 @@ export default function Home(props) {
               <p className="lead">{copy.cLead}</p>
               <p>{copy.cMore}</p>
               <a className="button light" href="https://github.com/clevertree">
-                GitHub <span aria-hidden="true">↗</span>
+                {copy.github} <span aria-hidden="true">↗</span>
               </a>
             </div>
             <aside className="status">
@@ -377,7 +407,7 @@ export default function Home(props) {
               <details>
                 <summary>{copy.faq7q}</summary>
                 <p>
-                  {copy.faq7a} <a href="#why-si">Read the short language note</a>
+                  {copy.faq7a} <a href="#why-si">{copy.whyLink}</a>
                 </p>
               </details>
             </div>
@@ -406,9 +436,9 @@ export default function Home(props) {
               <p>{copy.footNote + ' - ' + year}</p>
             </div>
             <nav aria-label="Footer navigation">
-              <a href="https://github.com/clevertree">GitHub</a>
-              <a href="#contact">Contact</a>
-              <a href="/resume">Résumé</a>
+              <a href="https://github.com/clevertree">{copy.github}</a>
+              <a href="#contact">{copy.navContact}</a>
+              <a href="/resume">{copy.resume}</a>
             </nav>
           </div>
           <details className="appendix" id="ct-builders">
@@ -416,15 +446,15 @@ export default function Home(props) {
             <p>{copy.buildersP}</p>
             <p>{copy.buildersEmbeds}</p>
             <p>
-              <a href="https://clevertree.net/?embed=1">Try Chat embed</a>
+              <a href="https://clevertree.net/?embed=1">{copy.tryEmbed}</a>
               {' - '}
-              <a href="https://songwalker.net">SongWalker</a>
+              <a href="https://songwalker.net">{copy.songwalker}</a>
               {' - '}
-              <a href="https://quizgate.app/#daily-loop">QuizGate daily loop</a>
+              <a href="https://quizgate.app/#daily-loop">{copy.qgLoop}</a>
               {' - '}
-              <a href="https://myproblem.app/how-we-run#daily-ops">MyProblem daily ops</a>
+              <a href="https://myproblem.app/how-we-run#daily-ops">{copy.mpOps}</a>
               {' - '}
-              <a href="https://clevertree.chat/#daily-loop">Clevertree Chat daily loop</a>
+              <a href="https://clevertree.chat/#daily-loop">{copy.chatLoop}</a>
             </p>
           </details>
         </div>
