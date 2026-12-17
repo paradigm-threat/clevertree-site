@@ -78,15 +78,19 @@
 
   ensureBrandHeadLinks()
 
+  // Tip pins — gateway still injects older TreeGrow.host.js?v=9 in HTML.
+  // Load tip hosts now and again after gateway scripts so tip sizing wins.
   var hosts = [
     '/hooks/client/native/TreeGrow.host.js?v=10',
     '/hooks/client/native/ChatEmbed.host.js?v=2',
     '/hooks/client/native/SongWalkerEmbed.host.js?v=2',
   ]
 
-  function loadHost(src) {
+  function loadHost(src, forceReload) {
     if (!global.document) return
-    if (global.document.querySelector('script[src="' + src + '"]')) return
+    if (!forceReload && global.document.querySelector('script[src="' + src + '"]')) {
+      return
+    }
     // Gateway may already inject an older ?v= host. Still load the tip host so
     // custom-element / sizing fixes win after the cached host.
     var base = src.split('?')[0]
@@ -95,7 +99,7 @@
         base.indexOf('ChatEmbed.host.js') >= 0 ||
         base.indexOf('SongWalkerEmbed.host.js') >= 0) &&
       src.indexOf('?v=') >= 0
-    if (!forceTip) {
+    if (!forceTip && !forceReload) {
       var existing = global.document.querySelectorAll('script[src]')
       for (var i = 0; i < existing.length; i++) {
         var s = existing[i].getAttribute('src') || ''
@@ -103,13 +107,26 @@
       }
     }
     var el = global.document.createElement('script')
-    el.src = src
+    // Unique query on late reload so the browser does not reuse a stale body.
+    el.src = forceReload ? src + (src.indexOf('?') >= 0 ? '&' : '?') + 'late=1' : src
     el.async = false
     el.setAttribute('data-ct-park-host', '1')
     global.document.head.appendChild(el)
   }
 
   for (var h = 0; h < hosts.length; h++) {
-    loadHost(hosts[h])
+    loadHost(hosts[h], false)
   }
+
+  function reloadTipHosts() {
+    for (var i = 0; i < hosts.length; i++) {
+      if (hosts[i].indexOf('TreeGrow.host.js') >= 0) {
+        loadHost(hosts[i], true)
+      }
+    }
+  }
+  try {
+    global.setTimeout(reloadTipHosts, 500)
+    global.setTimeout(reloadTipHosts, 1600)
+  } catch (e) {}
 })(typeof globalThis !== 'undefined' ? globalThis : this)

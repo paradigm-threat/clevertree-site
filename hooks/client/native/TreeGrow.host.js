@@ -9,6 +9,9 @@
   var GROW_SRC = '/js/grow-hill-tree.js'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
+  // Bump when sizing logic changes so a later tip host can replace a
+  // gateway-pinned older TreeGrow.host.js that already defined the element.
+  var HOST_VER = 10
   // grow-hill-tree.js virtual canvas aspect (TREE_VW / TREE_VH)
   var ASPECT = 520 / 400
 
@@ -202,8 +205,10 @@
     var nextKey = m.box + 'x' + m.height
     var prevKey = host._ctTreeBox || ''
     var canvas = host.querySelector('canvas')
-    // Skip only when grow already matches the measured layout box.
+    var verOk = host._ctTreeHostVer === HOST_VER
+    // Skip only when this host version already grew the measured layout box.
     if (
+      verOk &&
       canvas &&
       canvas._ctGrowStarted &&
       canvas.width > 40 &&
@@ -215,6 +220,7 @@
     if (canvas && canvas._ctGrowStarted) {
       stopGrow(canvas)
     }
+    host._ctTreeHostVer = HOST_VER
     canvas = ensureCanvas(host)
     host.setAttribute('data-ct-tree-upgraded', '1')
     attachResize(host)
@@ -311,6 +317,16 @@
       reg(TAG, buildTreeGrow)
     }
     upgradePlaceholders()
+    // Gateway may inject an older pinned TreeGrow.host.js?v=N after this file.
+    // Re-apply tip sizing once the DOM has settled.
+    try {
+      if (!global.__ctTreeGrowVerTimer) {
+        global.__ctTreeGrowVerTimer = global.setTimeout(function () {
+          global.__ctTreeGrowVerTimer = null
+          upgradePlaceholders()
+        }, 400)
+      }
+    } catch (e) {}
   }
 
   function boot() {
