@@ -1,14 +1,16 @@
 ---
-title: Clevertree LLC
-description: Clevertree LLC builds embeddable open-source software — standing debates, investigation mesh, and music-as-code — hosted on Relay.
+title: Clevertree
+description: Standing up a nonprofit for high-quality AI as a public utility — free for the public forever; fees only for private use. Clever Tree OS + Relay.
 image: /logo/og.png
 ---
 
-# Clevertree LLC
+# Clevertree
 
-**Software Projects**
+**Public SI utility**
 
-Clevertree LLC builds embeddable open-source software — standing debates, investigation mesh, and music-as-code — hosted on Relay.
+We are standing up a nonprofit whose primary goal is high-quality artificial intelligence as a public utility — free for the public forever, like water, electricity, or trash service. Fees only for private use, competing with existing chatbots.
+
+The stack starts with **Clever Tree OS** (SI inference-based curation) and the **Relay** network — individual networks linked by real-time WebSockets that curate user content live and deliver answers and investigations in public channels, including on existing networks. The largest cost barrier is lack of competition in inference backends; we approach providers who will help a nonprofit with this.
 
 ## How we build
 

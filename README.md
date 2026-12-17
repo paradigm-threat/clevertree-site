@@ -1,23 +1,24 @@
-# clevertree.net — Clevertree LLC
+# clevertree.net — Clevertree
 
-Software projects hub for **Clevertree LLC**: embeddable Clevertree Chat, SongWalker, MyProblem, Paradigm Threat, and Relay.
+Hub for **Clevertree**: standing up a nonprofit for high-quality **SI / AI as a public utility** — free for the public forever; fees only for private use. Stack: **Clever Tree OS** + **Relay** + public-channel products (Chat, QuizGate, MyProblem, Paradigm Threat).
 
-**Assistants:** start at [`AGENTS.md`](AGENTS.md).
+**Assistants:** start at [`AGENTS.md`](AGENTS.md). Shared mission: `~/dev/relay/clevertree-llc-plan/00-mission.md`.
 
 ## Site map
 
 | Path | Content |
 |------|---------|
-| `/` | LLC landing — TreeGrow brand, live embeds (Chat + SongWalker), key projects |
+| `/` | Mission landing — TreeGrow brand, live embeds (Chat + SongWalker), key projects |
 | `/resume.md` | Ari Asulin résumé + client sites (Skinner, Gordonston) |
 
 ## Active Projects
 
 - **[QuizGate](https://quizgate.app)** — Android-first Hard quiz unlock (earn screen time; first-access + math; daily anonymous stats → next-day patches; no ads/IAP). Source: [GitLab](https://gitlab.com/clevertree/quizgate).
 - **[MyProblem](https://myproblem.app)** — Case intake and investigation tooling (photos, tickets, batch AI workers).
-- **[Clevertree Chat](https://clevertree.chat)** — Standing debates on a page; batch SI files perspectives and keeps the map fair. Embeds use the **host domain**; only the **page path** selects the channel.
+- **[Clevertree Chat](https://clevertree.chat)** — Public-channel SI curation; embeds use the **host domain**; only the **page path** selects the channel.
+- **[Clever Tree OS / ClevOS](https://clevos.app)** — OS built on the same SI inference-based curation.
 - **[Paradigm Threat](https://paradigmthreat.net)** — Investigation files, chronology, and park UI.
-- **[Relay](https://relaygateway.net)** — Git-backed distributed hosting and social stack across a mesh of peers.
+- **[Relay](https://relaygateway.net)** — WebSocket-linked peer networks; git-backed hosting across the mesh.
 
 ## Embeds
 
@@ -38,14 +39,9 @@ Home demos park-native embeds (`hooks/client/native/*Embed.host.js`):
 
 ## Links
 
-[clevertree.net](https://clevertree.net) · [songwalker.net](https://songwalker.net) · [snesology.org](https://snesology.org) · [GitHub](https://github.com/clevertree)
+- Site: [clevertree.net](https://clevertree.net)
+- GitHub org: [github.com/clevertree](https://github.com/clevertree)
 
-## Development
+## Dev notes
 
 Live site is CleverScript on [Relay](https://relaygateway.net) (`hooks/client/`). Embeddable UI is park-native (`hooks/client/native/`). Legacy Next.js under `app/` is local preview only.
-
-```bash
-npm install
-npm run dev     # legacy Next.js preview on http://localhost:3000
-npm run build   # production build (legacy)
-```

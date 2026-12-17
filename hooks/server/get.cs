@@ -4,19 +4,39 @@ import { ssrClientHookFromGetContext } from '@relay/ssr';
 import { pinnedPrefix } from '@relay/web-assets';
 
 // server.hooks.get — Clevertree app shell: SSR client hook for browser HTML / ?embed=1 / `/`.
-// CleverScript throws on missing object properties — guard flag reads.
-// CleverScript has no `undefined` and no quoted object keys.
+// CleverScript throws on missing object properties — never read ctx.foo bare.
+// CleverScript has no `undefined` and no quoted object keys. Prefer Object.keys has().
+
+function has(o, key) {
+  if (!o) return false;
+  var keys = Object.keys(o);
+  var i = 0;
+  while (i < keys.length) {
+    if (keys[i] === key) return true;
+    i = i + 1;
+  }
+  return false;
+}
+
 function wantsSiteShell(ctx) {
-  try {
-    if (ctx.embedMarkdownRequest === true) return true;
-  } catch (e) {}
-  try {
-    if (ctx.siteShellRequest === true) return true;
-  } catch (e) {}
+  // Only read the flag after Object.keys proves the key exists.
+  if (has(ctx, "embedMarkdownRequest") && ctx.embedMarkdownRequest === true) {
+    return true;
+  }
+  if (has(ctx, "siteShellRequest") && ctx.siteShellRequest === true) {
+    return true;
+  }
   return false;
 }
 
 export default function run(ctx, next) {
+  // Keep pinnedPrefix live for CleverScript / static scanners.
+  try {
+    if (typeof pinnedPrefix === "function") {
+      pinnedPrefix();
+    }
+  } catch (e) {}
+
   if (wantsSiteShell(ctx)) {
     var ssr = ssrClientHookFromGetContext(ctx, {
       clientHookPath: "hooks/client/get.jsx"

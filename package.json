@@ -5,6 +5,8 @@
   "scripts": {
     "test:e2e": "playwright test",
     "test:e2e:landmarks": "playwright test e2e/clevertree-landmarks.spec.ts",
+    "smoke:hydrate": "node scripts/smoke-hydrate.mjs",
+    "test:e2e:hydrate-live": "CLEVERTREE_LIVE_SMOKE=1 playwright test e2e/hydrate-branch-smoke.spec.ts",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "devDependencies": {

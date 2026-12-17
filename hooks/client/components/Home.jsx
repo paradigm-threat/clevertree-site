@@ -36,7 +36,7 @@ function ContactLink(props) {
 export default function Home(props) {
   const bio =
     props.bio ||
-    'Clevertree LLC builds embeddable open-source software — standing debates, investigation mesh, and music-as-code — hosted on Relay.'
+    'We are standing up a nonprofit whose primary goal is high-quality artificial intelligence as a public utility — free for the public forever, like water, electricity, or trash service. Fees only for private use, competing with existing chatbots.'
   const year = props.year || '2026'
   const chatPath = props.chatPath || '/'
 
@@ -55,14 +55,14 @@ export default function Home(props) {
           </div>
           <div className="ct-hero-copy md:ct-hero-copy-side">
             <h1 id="ct-name" className="ct-name">
-              Clevertree LLC
+              Clevertree
             </h1>
-            <p className="ct-muted ct-title">Software Projects</p>
+            <p className="ct-muted ct-title">Public SI utility</p>
             <p className="ct-muted ct-bio md:ct-bio-left" id="ct-bio">
               {bio}
             </p>
             <p className="ct-muted ct-bio md:ct-bio-left" style={{ marginTop: '0.75rem' }}>
-              How we build: daily anonymous stats and tip review, next-day product patches, A-team plus LLM agents at major-corp cadence—and a path to user-filed reports that triage and ship without a developer in the middle.{' '}
+              The stack starts with Clever Tree OS (SI inference-based curation) and the Relay network — individual networks linked by real-time WebSockets that curate public channels live. The largest cost barrier is lack of competition in inference backends; we approach providers who will help a nonprofit with this. How we ship day to day:{' '}
               <a href="https://quizgate.app/#daily-loop">QuizGate</a>
               {' · '}
               <a href="https://myproblem.app/how-we-run#daily-ops">MyProblem</a>
@@ -114,9 +114,16 @@ export default function Home(props) {
             />
             <ProjectItem
               name="Clevertree Chat"
-              description="Standing debates on a page: people post original points; batch SI files perspectives, pairs counters, and keeps the map fair — no winners, no sides."
+              description="Public-channel SI: people speak; batch SI curates topics and findings in real time — answers and investigations in public rooms, including on existing networks."
               github="https://github.com/paradigm-threat/clevertree-chat"
               website="https://clevertree.chat"
+              status="active"
+            />
+            <ProjectItem
+              name="Clever Tree OS"
+              description="ClevOS — a new operating system built on the same SI inference-based curation that powers the public utility stack."
+              github="https://gitlab.com/clevertree/clevos"
+              website="https://clevos.app"
               status="active"
             />
             <ProjectItem
@@ -128,7 +135,7 @@ export default function Home(props) {
             />
             <ProjectItem
               name="Relay"
-              description="Git-backed distributed hosting and social stack — content, search, and SSR across a mesh of peers."
+              description="WebSocket-linked peer networks — live curation, public channels, git-backed hosting and SSR across the mesh."
               github="https://github.com/clevertree/relay"
               website="https://relaygateway.net"
               status="active"

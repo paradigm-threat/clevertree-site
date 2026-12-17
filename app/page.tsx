@@ -19,10 +19,10 @@ export default function Home() {
                             />
                             <div className="space-y-2 text-center md:text-left">
                                 <h1 className="text-5xl md:text-6xl font-extrabold tracking-tighter">
-                                    Clevertree LLC
+                                    Clevertree
                                 </h1>
                                 <p className="text-xl md:text-2xl text-muted-foreground font-medium">
-                                    Software Projects
+                                    Public SI utility
                                 </p>
                             </div>
                         </div>
@@ -38,10 +38,10 @@ export default function Home() {
                     </div>
 
                     <p className="text-lg leading-relaxed text-muted-foreground text-center md:text-left">
-                        Clevertree LLC builds embeddable open-source software — standing debates, investigation mesh, and music-as-code — hosted on Relay.
+                        We are standing up a nonprofit whose primary goal is high-quality artificial intelligence as a public utility — free for the public forever, like water, electricity, or trash service. Fees only for private use, competing with existing chatbots.
                     </p>
                     <p className="text-base leading-relaxed text-muted-foreground text-center md:text-left">
-                        How we build: daily anonymous stats and tip review, next-day product patches, A-team plus LLM agents at major-corp cadence—and a path to user-filed reports that triage and ship without a developer in the middle. Details on{" "}
+                        The stack starts with Clever Tree OS (SI inference-based curation) and the Relay network — WebSocket-linked networks curating public channels in real time. The largest cost barrier is lack of competition in inference backends. How we ship day to day:{" "}
                         <a className="underline" href="https://quizgate.app/#daily-loop">QuizGate</a>,{" "}
                         <a className="underline" href="https://myproblem.app/how-we-run#daily-ops">MyProblem</a>, and{" "}
                         <a className="underline" href="https://clevertree.chat/#daily-loop">Clevertree Chat</a>.
@@ -108,9 +108,16 @@ export default function Home() {
                         />
                         <ProjectItem
                             name="Clevertree Chat"
-                            description="Standing debates on a page: people post original points; batch SI (Groq/Bedrock/peers) files perspectives, pairs counters, and keeps the map fair — no winners, no sides."
+                            description="Public-channel SI: people speak; batch SI curates topics and findings in real time — answers and investigations in public rooms, including on existing networks."
                             github="https://github.com/paradigm-threat/clevertree-chat"
                             website="https://clevertree.chat"
+                            status="active"
+                        />
+                        <ProjectItem
+                            name="Clever Tree OS"
+                            description="ClevOS — a new operating system built on the same SI inference-based curation that powers the public utility stack."
+                            github="https://gitlab.com/clevertree/clevos"
+                            website="https://clevos.app"
                             status="active"
                         />
                         <ProjectItem
@@ -122,7 +129,7 @@ export default function Home() {
                         />
                         <ProjectItem
                             name="Relay"
-                            description="Git-backed distributed hosting and social stack — content, search, and SSR across a mesh of peers."
+                            description="WebSocket-linked peer networks — live curation, public channels, git-backed hosting and SSR across the mesh."
                             github="https://github.com/clevertree/relay"
                             website="https://relaygateway.net"
                             status="active"
