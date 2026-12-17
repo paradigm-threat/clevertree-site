@@ -31,7 +31,7 @@ export default function PrintButton() {
       <button
         type="button"
         id="ct-print-button"
-        className="ct-action-btn"
+        className="ct-action-btn pt-client-only"
         title={live ? 'Print / Save as PDF' : 'Print available after page loads'}
         disabled={!live}
         dataRelayAction="print"
