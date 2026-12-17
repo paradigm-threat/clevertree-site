@@ -148,7 +148,7 @@ export default function Home(props) {
       <script>
         {`(function(){var d=document;function hoist(el){if(!el){return;}if(el.parentNode===d.head){return;}d.head.appendChild(el);}hoist(d.querySelector('meta[name="description"]'));hoist(d.querySelector('link[rel="canonical"]'));var t=d.querySelector('#ct-home title');if(t){var ht=d.head.querySelector('title');if(ht){ht.textContent=t.textContent;if(t.parentNode){t.parentNode.removeChild(t);}}else{d.head.appendChild(t);}}})();`}
       </script>
-      <link rel="stylesheet" href="/css/hub.css" />
+      <link rel="stylesheet" href="/css/hub.css?v=btn2" />
 
       <a className="skip" href="#main">
         {copy.skip}
