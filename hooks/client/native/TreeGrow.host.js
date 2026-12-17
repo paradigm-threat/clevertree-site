@@ -6,7 +6,7 @@
 (function (global) {
   'use strict'
 
-  var GROW_SRC = '/js/grow-hill-tree.js'
+  var GROW_SRC = '/js/grow-hill-tree.js?v=hero2'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
   // Bump when sizing logic changes so a later tip host can replace a

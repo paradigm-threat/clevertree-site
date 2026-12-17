@@ -956,12 +956,31 @@ function growHillTree(canvas, opts) {
 
   function layout() {
     const dpr = window.devicePixelRatio || 1;
-    const cssH = canvas.clientHeight;
+    const parent = canvas.parentElement;
+    let cssH = canvas.clientHeight;
+    // Hero hosts are sized by CSS / park-host force; ignore a stale inline
+    // 280px canvas height from an older gateway-pinned TreeGrow.host.
+    if (parent && parent.classList && parent.classList.contains("ct-tree-hero")) {
+      const ph = parent.clientHeight || 0;
+      if (ph > cssH + 8) {
+        cssH = ph;
+        try {
+          canvas.style.setProperty("height", "100%", "important");
+          canvas.style.setProperty("width", "100%", "important");
+        } catch (e) {}
+      }
+    }
     if (cssH < 2) return false;
     const cssW = cssH * (VW / VH);
-    if (Math.abs(canvas.clientWidth - cssW) > 0.5) canvas.style.width = cssW + "px";
-    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (Math.abs(canvas.clientWidth - cssW) > 0.5) {
+      try {
+        canvas.style.setProperty("width", cssW + "px", "important");
+      } catch (e2) {
+        canvas.style.width = cssW + "px";
+      }
+    }
+    const w = Math.max(1, Math.round((canvas.clientWidth || cssW) * dpr));
+    const h = Math.max(1, Math.round(cssH * dpr));
     if (w < 2 || h < 2) return false;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
@@ -1166,3 +1185,4 @@ if (typeof window !== "undefined") {
   window.resolveLeafPalette = resolveLeafPalette;
   window.prefersDarkScheme = prefersDarkScheme;
 }
+
