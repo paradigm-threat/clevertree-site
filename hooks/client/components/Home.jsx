@@ -39,11 +39,11 @@ export default function Home(props) {
             <div className="hero-copy">
               <p className="eyebrow">
                 <span className="dot" aria-hidden="true" />
-                Public SI utility <span className="eyebrow-sep">/</span> In formation
+                Public SI utility <span className="eyebrow-sep">{'/'}</span> In formation
               </p>
               <h1>Intelligence as a public utility.</h1>
               <p className="hero-lead">
-                We are forming a nonprofit to make high-quality AI/SI free for the public forever,
+                We are forming a nonprofit to make high-quality {'AI/SI'} free for the public forever,
                 with fees reserved for private use.
               </p>
               <div className="actions">
@@ -71,7 +71,7 @@ export default function Home(props) {
         <section id="mission" className="mission">
           <div className="wrap mission-grid">
             <div>
-              <p className="eyebrow">01 / The public utility vision</p>
+              <p className="eyebrow">{'01 / The public utility vision'}</p>
               <h2>
                 A shared resource,
                 <br /> not a private privilege.
@@ -82,7 +82,7 @@ export default function Home(props) {
                 We think of intelligence like essential services such as water or electricity:
                 something the public should be able to access. Our goal is to keep public SI
                 channels free forever, with fees reserved for private chatbot-like use. The utility
-                is being formed; it does not yet operate at public-service scale.
+                is being formed — it does not yet operate at public-service scale.
               </p>
               <div className="principle">
                 <span>Public channels</span>
@@ -98,16 +98,16 @@ export default function Home(props) {
           <div className="wrap">
             <div className="feature">
               <div className="feature-copy">
-                <p className="eyebrow">02 / Education first</p>
+                <p className="eyebrow">{'02 / Education first'}</p>
                 <p className="product-name">QuizGate</p>
                 <h2>Learning earns screen time.</h2>
                 <p className="lead">
                   QuizGate is our featured educational proof: a forever-free Android Hard quiz lock.
-                  Children earn screen time through practice. Parents keep control; Clevertree
+                  Children earn screen time through practice. Parents keep control. Clevertree
                   provides the lock, curricula and optional MCP connection.
                 </p>
                 <p className="feature-choice">
-                  The endpoint agent is up to you: use your own compatible AI/SI bot, even a free-tier
+                  The endpoint agent is up to you: use your own compatible {'AI/SI'} bot, even a free-tier
                   consumer bot within its daily limits, or skip the bot and curate by hand.
                   Clevertree does not run the agent.
                 </p>
@@ -137,7 +137,7 @@ export default function Home(props) {
         <section id="relay" className="relay">
           <div className="wrap relay-grid">
             <div>
-              <p className="eyebrow">03 / The shared backbone</p>
+              <p className="eyebrow">{'03 / The shared backbone'}</p>
               <h2>Networks that work together.</h2>
               <p className="lead">
                 Relay connects individual networks through real-time WebSockets. Public channels can
@@ -166,16 +166,16 @@ export default function Home(props) {
         <section id="projects" className="projects">
           <div className="wrap">
             <div className="section-intro">
-              <p className="eyebrow">04 / Supporting lanes</p>
+              <p className="eyebrow">{'04 / Supporting lanes'}</p>
               <h2>Different ways to use a shared utility.</h2>
               <p className="lead">
                 These projects illustrate the wider vision. They support the same public-utility
-                direction; they are not a replacement for education as our starting point.
+                direction — they are not a replacement for education as our starting point.
               </p>
             </div>
             <div className="lane-grid" id="ct-projects">
               <article className="lane">
-                <span className="index">01 / Public conversations</span>
+                <span className="index">{'01 / Public conversations'}</span>
                 <h3>Clevertree Chat</h3>
                 <p>Public rooms for shared questions and SI-assisted discussion.</p>
                 <a className="text-link" href="https://clevertree.chat">
@@ -183,7 +183,7 @@ export default function Home(props) {
                 </a>
               </article>
               <article className="lane">
-                <span className="index">02 / Problem investigation</span>
+                <span className="index">{'02 / Problem investigation'}</span>
                 <h3>MyProblem</h3>
                 <p>A lane for problem-shaped investigation and answers.</p>
                 <a className="text-link" href="https://myproblem.app">
@@ -191,7 +191,7 @@ export default function Home(props) {
                 </a>
               </article>
               <article className="lane">
-                <span className="index">03 / The work surface</span>
+                <span className="index">{'03 / The work surface'}</span>
                 <h3>Clever Tree OS</h3>
                 <p>SI inference-based curation of the work surface.</p>
                 <a className="text-link" href="https://clevos.app">
@@ -199,7 +199,7 @@ export default function Home(props) {
                 </a>
               </article>
               <article className="lane">
-                <span className="index">04 / Investigation corpus</span>
+                <span className="index">{'04 / Investigation corpus'}</span>
                 <h3>Paradigm Threat</h3>
                 <p>An investigation corpus and park within the wider ecosystem.</p>
                 <a className="text-link" href="https://paradigmthreat.net">
@@ -213,7 +213,7 @@ export default function Home(props) {
         <section id="build" className="build">
           <div className="wrap build-grid">
             <div>
-              <p className="eyebrow">05 / How we build</p>
+              <p className="eyebrow">{'05 / How we build'}</p>
               <h2>Open work. Daily feedback.</h2>
               <p className="lead">
                 We review anonymous daily stats and tips, then work toward next-day patches. Our
@@ -249,7 +249,7 @@ export default function Home(props) {
         <section id="contact" className="contact">
           <div className="wrap contact-grid">
             <div>
-              <p className="eyebrow">06 / Where we go next</p>
+              <p className="eyebrow">{'06 / Where we go next'}</p>
               <h2>Public access takes real capacity.</h2>
               <p className="lead">
                 Limited competition among inference backends is the largest cost barrier in our plan.
@@ -287,7 +287,7 @@ export default function Home(props) {
                 <summary>Is Clevertree a nonprofit today?</summary>
                 <p>
                   No. Clevertree LLC, based in Georgia, ships products today. A broader nonprofit
-                  public-utility effort is being formed; a separate educational nonprofit is planned
+                  public-utility effort is being formed — a separate educational nonprofit is planned
                   for QuizGate.
                 </p>
               </details>
@@ -306,14 +306,14 @@ export default function Home(props) {
                 </p>
               </details>
               <details>
-                <summary>Who controls the AI/SI used with QuizGate?</summary>
+                <summary>{'Who controls the AI/SI used with QuizGate?'}</summary>
                 <p>
                   The endpoint agent is up to you: SI, ordinary AI (such as Grok or ChatGPT, as
                   examples only), or human intelligence—a parent curating by hand without a bot.
-                  Clevertree makes the lock, curricula and MCP connection possible; it does not run
+                  Clevertree makes the lock, curricula and MCP connection possible — it does not run
                   the agent. Parents retain every decision. Bot compatibility and free-tier limits
                   vary.{' '}
-                  <a href="#why-si">Why we say AI/SI</a>.
+                  <a href="#why-si">Why we say {'AI/SI'}</a>.
                 </p>
               </details>
               <details>
@@ -331,9 +331,9 @@ export default function Home(props) {
                 </p>
               </details>
               <details>
-                <summary>Why do we say AI/SI?</summary>
+                <summary>{'Why do we say AI/SI?'}</summary>
                 <p>
-                  AI/SI introduces the idea; SI is our shorter preferred label, not an AGI claim or a
+                  {'AI/SI'} introduces the idea — SI is our shorter preferred label, not an AGI claim or a
                   requirement. Parents choose how to curate.{' '}
                   <a href="#why-si">Read the short language note</a>.
                 </p>
@@ -346,10 +346,10 @@ export default function Home(props) {
           <div className="wrap why-grid">
             <div>
               <p className="eyebrow">A note on language</p>
-              <h2>Why we say AI/SI.</h2>
+              <h2>{'Why we say AI/SI.'}</h2>
             </div>
             <p className="lead">
-              We introduce AI/SI, then use SI (superintelligence or system intelligence) as a shorter
+              We introduce {'AI/SI'}, then use SI (superintelligence or system intelligence) as a shorter
               preferred label: it emphasizes intelligence in a system rather than using AI as a
               catch-all. It is a naming choice, not a claim of AGI or a requirement for QuizGate. The
               endpoint agent is up to you, including no automated agent at all.
