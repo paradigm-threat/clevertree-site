@@ -971,28 +971,26 @@ function growHillTree(canvas, opts) {
       }
     }
     if (cssH < 2) return false;
-    // Prefer the host/column width on narrow viewports; do not force an
-    // aspect width that overflows the page.
+    // Fill the host box. Prefer height on landscape heroes; shrink height only
+    // when the column is too narrow for the grow aspect (mobile).
     const parentW = parent && parent.clientWidth ? parent.clientWidth : 0;
-    let cssW = canvas.clientWidth || cssH * (VW / VH);
-    if (parentW > 40) {
-      cssW = Math.min(parentW, cssH * (VW / VH));
-      if (cssW + 1 < cssH * (VW / VH)) {
-        cssH = Math.max(2, cssW * (VH / VW));
-      }
-    } else {
-      cssW = cssH * (VW / VH);
+    let cssW = cssH * (VW / VH);
+    if (parentW > 40 && cssW > parentW) {
+      cssW = parentW;
+      cssH = Math.max(2, cssW * (VH / VW));
     }
-    if (Math.abs(canvas.clientWidth - cssW) > 0.5) {
-      try {
-        canvas.style.setProperty("width", Math.min(cssW, parentW || cssW) + "px", "important");
-        canvas.style.setProperty("max-width", "100%", "important");
-      } catch (e2) {
-        canvas.style.width = cssW + "px";
-      }
+    try {
+      canvas.style.setProperty("width", "100%", "important");
+      canvas.style.setProperty("max-width", "100%", "important");
+      canvas.style.setProperty("height", "100%", "important");
+    } catch (e2) {
+      canvas.style.width = "100%";
+      canvas.style.height = "100%";
     }
-    const w = Math.max(1, Math.round((Math.min(canvas.clientWidth || cssW, cssW)) * dpr));
-    const h = Math.max(1, Math.round(cssH * dpr));
+    const boxW = parentW > 40 ? parentW : (canvas.clientWidth || cssW);
+    const boxH = parent && parent.clientHeight > 2 ? parent.clientHeight : cssH;
+    const w = Math.max(1, Math.round(boxW * dpr));
+    const h = Math.max(1, Math.round(boxH * dpr));
     if (w < 2 || h < 2) return false;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;

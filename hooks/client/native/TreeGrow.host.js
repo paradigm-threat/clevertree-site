@@ -6,12 +6,12 @@
 (function (global) {
   'use strict'
 
-  var GROW_SRC = '/js/grow-hill-tree.js?v=hero3'
+  var GROW_SRC = '/js/grow-hill-tree.js?v=hero4'
   var TAG = 'ct-tree-grow'
   var NATIVE = 'ct-tree-grow'
   // Bump when sizing logic changes so a later tip host can replace a
   // gateway-pinned older TreeGrow.host.js that already defined the element.
-  var HOST_VER = 11
+  var HOST_VER = 12
   // grow-hill-tree.js virtual canvas aspect (TREE_VW / TREE_VH)
   var ASPECT = 520 / 400
 
@@ -105,8 +105,8 @@
       // Fill the hero column; height tracks the viewport so the tree reads
       // as a landscape focal point on desktop and mobile Chromium alike.
       var vh = viewportHeight()
-      height = Math.round(Math.min(vh * 0.58, 680))
-      if (height < 300) height = 300
+      height = Math.round(Math.min(vh * 0.68, 760))
+      if (height < 320) height = 320
       var wantW = Math.round(height * ASPECT)
       if (pw > 40) {
         box = Math.min(pw, Math.max(wantW, Math.round(pw * 0.92)))
