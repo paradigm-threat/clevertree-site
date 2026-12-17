@@ -1,50 +1,47 @@
-import React, { useState } from 'react'
-import { setSessionThemeYaml } from '@clevertree/style-internal'
+import React from 'react'
+import { setCurrentTheme, getCurrentTheme, isClientLive } from '@clevertree/style-internal'
+import { IconMoon, IconSun } from 'hooks/client/components/Icons.jsx'
 
+function readSystemDark() {
+  try {
+    const g = globalThis
+    if (!g || !g.matchMedia) return false
+    return g.matchMedia('(prefers-color-scheme: dark)').matches === true
+  } catch (e) {
+    return false
+  }
+}
+
+function resolveTheme() {
+  const stored = getCurrentTheme()
+  if (stored === 'dark' || stored === 'light') return stored
+  return readSystemDark() ? 'dark' : 'light'
+}
+
+/**
+ * Theme toggle — disabled until `isClientLive()` (post-hydrate).
+ * Appearance is driven by relay-runtime `getCurrentTheme` / `setCurrentTheme`
+ * (session YAML + forced CSS + host `html.light`/`html.dark` sync).
+ */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('light')
+  const live = isClientLive() === true
+  const resolved = resolveTheme()
+  const next = resolved === 'dark' ? 'light' : 'dark'
+
   return (
     <button
       type="button"
       id="ct-theme-toggle"
-      className="ct-secondary"
-      title="Toggle theme"
-      style={{
-        borderRadius: '9999px',
-        padding: '0.65rem 0.9rem',
-        borderWidth: 1,
-        borderStyle: 'solid',
-        cursor: 'pointer',
-        fontWeight: '600',
-        fontSize: '0.875rem',
-      }}
+      className="ct-icon-btn"
+      title={live ? 'Toggle theme' : 'Theme toggle available after page loads'}
+      disabled={!live}
+      dataTheme={next}
       onClick={() => {
-        const next = theme === 'dark' ? 'light' : 'dark'
-        setTheme(next)
-        try {
-          const res = fetch('hooks/client/theme.yaml')
-          if (res && res.ok === true && res.text) {
-            let yaml = '' + res.text
-            const marker = 'current_theme:'
-            const idx = yaml.indexOf(marker)
-            if (idx >= 0) {
-              const after = idx + marker.length
-              let stop = after
-              while (stop < yaml.length && yaml.charAt(stop) !== '\n') {
-                stop = stop + 1
-              }
-              yaml = yaml.slice(0, after) + ' ' + next + yaml.slice(stop)
-            } else {
-              yaml = yaml + '\ncurrent_theme: ' + next + '\n'
-            }
-            setSessionThemeYaml(yaml)
-          }
-        } catch (e) {
-          /* theme fetch optional */
-        }
+        if (!live) return
+        setCurrentTheme(next)
       }}
     >
-      {theme === 'dark' ? 'Light' : 'Dark'}
+      {resolved === 'dark' ? <IconSun /> : <IconMoon />}
     </button>
   )
 }

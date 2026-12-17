@@ -39,3 +39,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+# Relay local cache / IPFS ingest (never commit)
+.relay/
+assets.manifest.json

@@ -1,20 +1,31 @@
-# clevertree.net — Ari Asulin
+# clevertree.net — Clevertree
 
-Personal website and portfolio for **Ari Asulin**, a full-stack developer with 18+ years of experience building free, high-performance open-source software.
+Hub for **Clevertree**: standing up a nonprofit for high-quality **SI / AI as a public utility** — free for the public forever; fees only for private use. Stack: **Clever Tree OS** + **Relay** + public-channel products (Chat, QuizGate, MyProblem, Paradigm Threat).
 
-## About
+**Assistants:** start at [`AGENTS.md`](AGENTS.md). Shared mission: `~/dev/relay/clevertree-llc-plan/00-mission.md`.
 
-I build free, high-performance alternatives to proprietary software. I consider programming to be a form of art requiring a creative mind. My ambitions include designing music software and video games and studying history.
+## Site map
+
+| Path | Content |
+|------|---------|
+| `/` | Mission landing — TreeGrow brand, live embeds (Chat + SongWalker), key projects |
+| `/resume.md` | Ari Asulin résumé + client sites (Skinner, Gordonston) |
 
 ## Active Projects
 
-- **[SongWalker](https://songwalker.net)** — A music programming language with a built-in Rust/WASM synthesis engine (oscillators, sampler, effects, 64-voice polyphony). Write music as code, render in the browser or as a VST3 plugin.
-- **[SNESology](https://snesology.net)** — A retro music composer using authentic Super Nintendo sound samples, powered by the SongWalker engine.
-- **[SongWalker VSTi](https://songwalker.net/vsti.html)** — Free open-source VST3/CLAP multi-timbral instrument plugin for DAWs.
-- **[Keyboard Prototype](https://songwalker.net/keyboard.html)** — A planned hardware keyboard instrument running Rust on embedded Daisy hardware — instant boot, stage-grade stability, no laptop required.
-- **[Forgotten Future](https://forgottenfuturebook.com)** — AI-driven interactive book and game project with parallax scrolling and WebGL.
-- **[Paradigm Threat](https://paradigmthreat.net)** — An investigation repository and alternate history timeline compiled from ancient testimony.
-- **[Relay](https://relaygateway.net)** — A decentralized Web3.0 stack and social network architecture.
+- **[QuizGate](https://quizgate.app)** — Android-first Hard quiz unlock (earn screen time; first-access + math; daily anonymous stats → next-day patches; no ads/IAP). Source: [GitLab](https://gitlab.com/clevertree/quizgate).
+- **[MyProblem](https://myproblem.app)** — Case intake and investigation tooling (photos, tickets, batch AI workers).
+- **[Clevertree Chat](https://clevertree.chat)** — Public-channel SI curation; embeds use the **host domain**; only the **page path** selects the channel.
+- **[Clever Tree OS / ClevOS](https://clevos.app)** — OS built on the same SI inference-based curation.
+- **[Paradigm Threat](https://paradigmthreat.net)** — Investigation files, chronology, and park UI.
+- **[Relay](https://relaygateway.net)** — WebSocket-linked peer networks; git-backed hosting across the mesh.
+
+## Embeds
+
+Home demos park-native embeds (`hooks/client/native/*Embed.host.js`):
+
+- **Clevertree Chat** — `data-path` = page subpath; domain = embedding site (`clevertree.net`).
+- **SongWalker** — songwalker.net UI iframe. **[SNESology](https://snesology.org)** is the same software (link only).
 
 ## Published Libraries
 
@@ -22,28 +33,15 @@ I build free, high-performance alternatives to proprietary software. I consider 
 |---------|-------------|-------|
 | **songwalker-core** | Rust core for the SongWalker music language — lexer, parser, compiler, DSP engine, WASM bindings | [GitHub](https://github.com/clevertree/songwalker-core) · [crates.io](https://crates.io/crates/songwalker_core) |
 | **songwalker-js** | JS/TS package: WASM bindings, preset loader, preset browser, Monaco integration | [GitHub](https://github.com/clevertree/songwalker-js) · [npm](https://www.npmjs.com/package/songwalker-js) |
-| **hook-transpiler** | High-performance JSX/TSX transpiler for Relay hooks | [GitHub](https://github.com/clevertree/hook-transpiler) · [npm](https://www.npmjs.com/package/@clevertree/hook-transpiler) · [crates.io](https://crates.io/crates/relay-hook-transpiler) |
-| **md2jsx** | Markdown to JSX converter with custom React component support | [GitHub](https://github.com/clevertree/md2jsx) · [npm](https://www.npmjs.com/package/@clevertree/md2jsx) · [crates.io](https://crates.io/crates/md2jsx) |
-| **themed-styler** | Rust/WASM engine for dynamic theme generation and CSS variable management | [GitHub](https://github.com/clevertree/themed-styler) · [npm](https://www.npmjs.com/package/@clevertree/themed-styler) · [crates.io](https://crates.io/crates/themed-styler) |
-
-## Support
-
-Membership on Patreon directly funds development of free music tools and open hardware. Every contribution helps keep these projects independent, ad-free, and available to everyone.
-
-[Patreon — Paradigm Threat / Earth History Timeline](https://www.patreon.com/c/ahsctimeline)
+| **hook-transpiler** | JSX/TSX transpiler for Relay hooks | [GitHub](https://github.com/clevertree/hook-transpiler) · [npm](https://www.npmjs.com/package/@clevertree/hook-transpiler) |
+| **md2jsx** | Markdown to JSX with custom React components | [GitHub](https://github.com/clevertree/md2jsx) |
+| **themed-styler** | Rust/WASM theme / CSS variable engine | [GitHub](https://github.com/clevertree/themed-styler) |
 
 ## Links
 
-[clevertree.net](https://clevertree.net) · [songwalker.net](https://songwalker.net) · [snesology.net](https://snesology.net) · [GitHub](https://github.com/clevertree)
+- Site: [clevertree.net](https://clevertree.net)
+- GitHub org: [github.com/clevertree](https://github.com/clevertree)
 
-## Development
+## Dev notes
 
-**Production** is hosted on **Relay** (`clevertree.net`) via CleverScript hooks (see `.relay.yaml`).
-
-The `app/` Next.js tree is legacy. Vercel builds a **static** mirror from `public/` (see `vercel.json`) for preview/CI — it is not the live origin.
-
-```bash
-# Playwright landmark checks against a Relay SSR fixture
-npm install
-npm run test:e2e
-```
+Live site is CleverScript on [Relay](https://relaygateway.net) (`hooks/client/`). Embeddable UI is park-native (`hooks/client/native/`). Legacy Next.js under `app/` is local preview only.

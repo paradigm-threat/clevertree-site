@@ -2,155 +2,149 @@ import React from 'react'
 import Section from 'hooks/client/components/Section.jsx'
 import ProjectItem from 'hooks/client/components/ProjectItem.jsx'
 import LibraryItem from 'hooks/client/components/LibraryItem.jsx'
-import Resume from 'hooks/client/components/Resume.jsx'
 import ThemeToggle from 'hooks/client/components/ThemeToggle.jsx'
-import PrintButton from 'hooks/client/components/PrintButton.jsx'
-
-const EMAIL = 'ari.asulin [at] gmail.com'
+import TreeGrow from 'hooks/client/components/TreeGrow.jsx'
+import ChatEmbed from 'hooks/client/components/ChatEmbed.jsx'
+import SongWalkerEmbed from 'hooks/client/components/SongWalkerEmbed.jsx'
+import { IconGlobe, IconGithub } from 'hooks/client/components/Icons.jsx'
 
 function ContactLink(props) {
   const href = props.href || '#'
   const label = props.label || ''
-  const external = props.external === true
-  if (external) {
+  const icon = props.icon
+  const isHttp = href.indexOf('http://') === 0 || href.indexOf('https://') === 0
+  const inner = (
+    <>
+      {icon}
+      <span>{label}</span>
+    </>
+  )
+  if (isHttp) {
     return (
-      <a
-        href={href}
-        className="ct-secondary"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.4rem 0.75rem',
-          borderRadius: '9999px',
-          fontSize: '0.875rem',
-          fontWeight: '500',
-          borderWidth: 1,
-          borderStyle: 'solid',
-          textDecoration: 'none',
-        }}
-      >
-        {label}
+      <a href={href} className="ct-chip" target="_blank" rel="noopener noreferrer">
+        {inner}
       </a>
     )
   }
   return (
-    <a
-      href={href}
-      className="ct-secondary"
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        padding: '0.4rem 0.75rem',
-        borderRadius: '9999px',
-        fontSize: '0.875rem',
-        fontWeight: '500',
-        borderWidth: 1,
-        borderStyle: 'solid',
-        textDecoration: 'none',
-      }}
-    >
-      {label}
+    <a href={href} className="ct-chip">
+      {inner}
     </a>
   )
 }
 
 export default function Home(props) {
-  const bio = props.bio || "I'm a full-stack developer with over 18 years of industrial experience. I consider programming to be a form of art requiring a creative mind. I work well with teams and just as well autonomously. I am a US citizen born in Texas. I would like to work long-term in a position of responsibility. My ambitions include designing music software and video games and studying history."
+  const bio =
+    props.bio ||
+    'We are standing up a nonprofit whose primary goal is high-quality artificial intelligence as a public utility — free for the public forever, like water, electricity, or trash service. Fees only for private use, competing with existing chatbots.'
   const year = props.year || '2026'
+  const chatPath = props.chatPath || '/'
 
   return (
-    <main className="ct-page" id="ct-home">
+    <main className="ct-page ct-page-home md:ct-page-home-landscape" id="ct-home">
+      <header className="ct-hero">
+        <div className="ct-hero-bar">
+          <a href="/resume.md" className="ct-action-btn ct-secondary">
+            Resume
+          </a>
+          <ThemeToggle />
+        </div>
+        <div className="ct-hero-inner md:ct-hero-inner-row">
+          <div className="ct-hero-tree md:ct-hero-tree-side">
+            <TreeGrow variant="hero" />
+          </div>
+          <div className="ct-hero-copy md:ct-hero-copy-side">
+            <h1 id="ct-name" className="ct-name">
+              Clevertree
+            </h1>
+            <p className="ct-muted ct-title">Public SI utility</p>
+            <p className="ct-muted ct-bio md:ct-bio-left" id="ct-bio">
+              {bio}
+            </p>
+            <p className="ct-muted ct-bio md:ct-bio-left" style={{ marginTop: '0.75rem' }}>
+              The stack starts with Clever Tree OS (SI inference-based curation) and the Relay network — individual networks linked by real-time WebSockets that curate public channels live. The largest cost barrier is lack of competition in inference backends; we approach providers who will help a nonprofit with this. How we ship day to day:{' '}
+              <a href="https://quizgate.app/#daily-loop">QuizGate</a>
+              {' · '}
+              <a href="https://myproblem.app/how-we-run#daily-ops">MyProblem</a>
+              {' · '}
+              <a href="https://clevertree.chat/#daily-loop">Clevertree Chat</a>
+            </p>
+            <div className="ct-contacts md:ct-contacts-left">
+              <ContactLink href="https://clevertree.net" label="clevertree.net" icon={<IconGlobe />} />
+              <ContactLink href="https://github.com/clevertree" label="github.com/clevertree" icon={<IconGithub />} />
+            </div>
+          </div>
+        </div>
+      </header>
+
       <div className="ct-container">
-        <header style={{ marginBottom: '5rem' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem', marginBottom: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-              <img
-                src="/logo/logo-text.png"
-                alt="CleverTree logo"
-                width="96"
-                height="96"
-                style={{ borderRadius: '0.375rem', width: '96px', height: '96px', objectFit: 'cover' }}
-              />
-              <div>
-                <h1 id="ct-name" style={{ fontSize: '3.5rem', fontWeight: '800', letterSpacing: '-0.04em', margin: '0 0 0.35rem' }}>
-                  Ari Asulin
-                </h1>
-                <p className="ct-muted" style={{ fontSize: '1.5rem', fontWeight: '500', margin: 0 }}>
-                  Software Engineer
-                </p>
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <ThemeToggle />
-              <PrintButton />
-            </div>
-          </div>
-
-          <p className="ct-muted" id="ct-bio" style={{ fontSize: '1.125rem', lineHeight: 1.7, maxWidth: '48rem' }}>
-            {bio}
+        <Section title="Try the embeds">
+          <p className="ct-muted" style={{ marginTop: 0, marginBottom: '1rem' }}>
+            {
+              "Clevertree Chat mounts on any page: the channel follows this site's path (domain is where it's embedded). SongWalker shows the music UI; SNESology is the same engine."
+            }
           </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.25rem' }}>
-            <ContactLink href="https://clevertree.net" label="clevertree.net" external={true} />
-            <ContactLink href="https://github.com/clevertree" label="github.com/clevertree" external={true} />
-            <span className="ct-secondary" style={{ borderRadius: '9999px', padding: '0.4rem 0.75rem', fontSize: '0.875rem', fontWeight: '500', borderWidth: 1, borderStyle: 'solid' }}>{EMAIL}</span>
-            <span className="ct-secondary" style={{ borderRadius: '9999px', padding: '0.4rem 0.75rem', fontSize: '0.875rem', fontWeight: '500', borderWidth: 1, borderStyle: 'solid' }}>602-632-6729</span>
+          <div className="ct-embed-stack">
+            <div className="ct-embed-panel">
+              <h3 className="ct-embed-label">Clevertree Chat</h3>
+              <ChatEmbed path={chatPath} />
+            </div>
+            <div className="ct-embed-panel">
+              <h3 className="ct-embed-label">SongWalker</h3>
+              <SongWalkerEmbed />
+            </div>
           </div>
-        </header>
+        </Section>
 
         <Section title="Key Projects">
-          <div id="ct-projects" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+          <div id="ct-projects" className="ct-projects md:ct-projects-md">
             <ProjectItem
-              name="Forgotten Future"
-              description="AI-Driven Book and Game Project exploring interactive narrative through parallax scrolling and WebGL."
-              github="https://github.com/clevertree/forgotten-future"
-              website="https://ffga.me"
+              name="QuizGate"
+              description="Android-first Hard quiz unlock — learning earns screen time; first-access + math packs; anonymous day-batch loop for next-day curriculum patches. Forever free, no ads or IAP."
+              github="https://gitlab.com/clevertree/quizgate"
+              website="https://quizgate.app"
+              status="active"
+            />
+            <ProjectItem
+              name="MyProblem"
+              description="Case intake and investigation tooling — photos, tickets, and batch AI workers that keep private dossiers separate from public handoffs."
+              github="https://github.com/paradigm-threat/myproblem"
+              website="https://myproblem.app"
+              status="active"
+            />
+            <ProjectItem
+              name="Clevertree Chat"
+              description="Public-channel SI: people speak; batch SI curates topics and findings in real time — answers and investigations in public rooms, including on existing networks."
+              github="https://github.com/paradigm-threat/clevertree-chat"
+              website="https://clevertree.chat"
+              status="active"
+            />
+            <ProjectItem
+              name="Clever Tree OS"
+              description="ClevOS — a new operating system built on the same SI inference-based curation that powers the public utility stack."
+              github="https://gitlab.com/clevertree/clevos"
+              website="https://clevos.app"
               status="active"
             />
             <ProjectItem
               name="Paradigm Threat"
-              description="An investigation repository and alternate history timeline compiled from ancient testimony."
-              github="https://github.com/clevertree/paradigm-threat"
+              description="Investigation files, chronology, and park UI for alternate history — the corpus Relay and Clevertree Chat organize in public."
+              github="https://github.com/paradigm-threat/paradigm-threat-files"
               website="https://paradigmthreat.net"
-              status="published"
-            />
-            <ProjectItem
-              name="Relay"
-              description="A decentralized Web3.0 stack and social network architecture (relaynet.online)."
-              github="https://github.com/clevertree/relay"
-              website="https://relaynet.online"
               status="active"
             />
             <ProjectItem
-              name="Skinner Family Dental"
-              description="Professional dental practice website featuring patient portals and appointment integration."
-              github=""
-              website="https://skinnerfamilydental.com"
-              status="published"
-            />
-            <ProjectItem
-              name="Gordonston Arts Fair"
-              description="Annual arts community hub for Savannah's historic Gordonston neighborhood."
-              github=""
-              website="https://gordonstonartfair.com"
-              status="published"
-            />
-            <ProjectItem
-              name="Song Walker"
-              description="Planned interactive music exploration platform and spatial audio visualizer."
-              github=""
-              website=""
-              status="planned"
+              name="Relay"
+              description="WebSocket-linked peer networks — live curation, public channels, git-backed hosting and SSR across the mesh."
+              github="https://github.com/clevertree/relay"
+              website="https://relaygateway.net"
+              status="active"
             />
           </div>
         </Section>
 
         <Section title="Published Libraries">
-          <div id="ct-libraries" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+          <div id="ct-libraries" className="ct-libraries md:ct-libraries-md">
             <LibraryItem
               name="hook-transpiler"
               description="High-performance JSX/TSX transpiler optimized for Relay hooks and dynamic module injection."
@@ -182,22 +176,8 @@ export default function Home(props) {
           </div>
         </Section>
 
-        <div className="resume-section">
-          <Resume />
-        </div>
-
-        <footer
-          className="ct-muted"
-          style={{
-            marginTop: '5rem',
-            paddingTop: '2rem',
-            borderTopWidth: 1,
-            borderTopStyle: 'solid',
-            textAlign: 'center',
-            fontSize: '0.875rem',
-          }}
-        >
-          <p style={{ margin: 0 }}>© {year} Ari Asulin. Built with CleverScript on Relay.</p>
+        <footer className="ct-muted ct-footer">
+          <p style={{ margin: 0 }}>{`© ${year} Clevertree LLC. Built with CleverScript on Relay.`}</p>
         </footer>
       </div>
     </main>

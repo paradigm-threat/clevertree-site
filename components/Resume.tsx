@@ -1,5 +1,5 @@
 import React from 'react'
-import { Mail, Phone, MapPin, Github, Linkedin, Calendar, GraduationCap, Briefcase, Award, Music, Video, Star } from 'lucide-react'
+import { MapPin, GraduationCap, Briefcase, Award, Star } from 'lucide-react'
 import { Section, Card } from './ui'
 
 export const Resume = () => (
@@ -83,26 +83,10 @@ export const Resume = () => (
                                 <Star className="w-6 h-6 text-primary fill-primary" />
                             </div>
                             <div>
-                                <h4 className="font-bold text-lg">Jynx Younan</h4>
-                                <p className="text-muted-foreground text-xs uppercase font-semibold">Agile People Leader @ University of Phoenix</p>
-                                <div className="flex gap-4 mt-1 text-xs text-muted-foreground">
-                                    <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> Jynx.Younan@phoenix.edu</span>
-                                    <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> 602-557-1090</span>
-                                </div>
-                            </div>
-                        </div>
-                    </Card>
-                    <Card className="bg-primary/5 border-primary/20">
-                        <div className="flex items-start gap-4 mb-4">
-                            <div className="bg-primary/10 p-3 rounded-full">
-                                <Star className="w-6 h-6 text-primary fill-primary" />
-                            </div>
-                            <div>
                                 <h4 className="font-bold text-lg">Mike McDonald</h4>
                                 <p className="text-muted-foreground text-xs uppercase font-semibold">Software Architect @ Harkins Theatres</p>
                                 <div className="flex gap-4 mt-1 text-xs text-muted-foreground">
-                                    <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> mikemcdonald@harkins.com</span>
-                                    <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> 615-995-0639</span>
+                                    <span>Available on request</span>
                                 </div>
                             </div>
                         </div>
