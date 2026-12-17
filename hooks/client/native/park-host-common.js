@@ -143,16 +143,33 @@
     var nodes = global.document.querySelectorAll(
       'ct-tree-grow.ct-tree-hero, .ct-tree-canvas.ct-tree-hero, [data-relay-park-native="ct-tree-grow"][data-size="hero"]',
     )
-    var h = heroTreeHeightPx()
+    var aspect = 520 / 400
     for (var i = 0; i < nodes.length; i++) {
       var host = nodes[i]
+      var parent = host.parentElement
+      var pw = parent && parent.clientWidth ? parent.clientWidth : 0
+      if (!(pw > 40)) {
+        try {
+          pw = global.innerWidth || 360
+        } catch (e0) {
+          pw = 360
+        }
+        // stacked hero: account for page padding
+        if (pw > 48) pw = pw - 32
+      }
+      var h = heroTreeHeightPx()
+      // Keep the grow aspect inside the column so mobile does not overflow.
+      var maxH = Math.floor(pw / aspect)
+      if (maxH > 0 && h > maxH) h = maxH
+      if (h < 260) h = 260
       try {
         host.style.setProperty('display', 'block', 'important')
         host.style.setProperty('box-sizing', 'border-box', 'important')
         host.style.setProperty('width', '100%', 'important')
         host.style.setProperty('max-width', '100%', 'important')
         host.style.setProperty('height', h + 'px', 'important')
-        host.style.setProperty('min-height', '300px', 'important')
+        host.style.setProperty('min-height', Math.min(300, h) + 'px', 'important')
+        host.style.setProperty('overflow', 'hidden', 'important')
         host.style.setProperty('margin-left', '0', 'important')
         host.style.setProperty('margin-right', 'auto', 'important')
       } catch (e1) {}
@@ -161,12 +178,15 @@
       try {
         canvas.style.setProperty('display', 'block', 'important')
         canvas.style.setProperty('width', '100%', 'important')
+        canvas.style.setProperty('max-width', '100%', 'important')
         canvas.style.setProperty('height', '100%', 'important')
-        canvas.style.setProperty('min-height', '300px', 'important')
+        canvas.style.setProperty('min-height', Math.min(300, h) + 'px', 'important')
       } catch (e2) {}
-      // Restart grow when the painted buffer is still the tiny 340×280 figure.
+      // Restart grow when the painted buffer is still the tiny 340×280 figure
+      // or when width overflowed the column.
       var tooSmall = canvas.height > 0 && canvas.height < h - 40
-      if (tooSmall || host.clientHeight + 24 < h) {
+      var tooWide = canvas.clientWidth > pw + 24
+      if (tooSmall || tooWide || host.clientHeight + 24 < h) {
         try {
           if (typeof canvas._growStop === 'function') canvas._growStop()
         } catch (e3) {}
@@ -207,7 +227,7 @@
       return
     }
     var s = global.document.createElement('script')
-    s.src = '/js/grow-hill-tree.js?v=hero2'
+    s.src = '/js/grow-hill-tree.js?v=hero3'
     s.setAttribute('data-ct-grow-hill-tree', '1')
     s.onload = function () {
       if (typeof done === 'function') done()

@@ -971,15 +971,27 @@ function growHillTree(canvas, opts) {
       }
     }
     if (cssH < 2) return false;
-    const cssW = cssH * (VW / VH);
+    // Prefer the host/column width on narrow viewports; do not force an
+    // aspect width that overflows the page.
+    const parentW = parent && parent.clientWidth ? parent.clientWidth : 0;
+    let cssW = canvas.clientWidth || cssH * (VW / VH);
+    if (parentW > 40) {
+      cssW = Math.min(parentW, cssH * (VW / VH));
+      if (cssW + 1 < cssH * (VW / VH)) {
+        cssH = Math.max(2, cssW * (VH / VW));
+      }
+    } else {
+      cssW = cssH * (VW / VH);
+    }
     if (Math.abs(canvas.clientWidth - cssW) > 0.5) {
       try {
-        canvas.style.setProperty("width", cssW + "px", "important");
+        canvas.style.setProperty("width", Math.min(cssW, parentW || cssW) + "px", "important");
+        canvas.style.setProperty("max-width", "100%", "important");
       } catch (e2) {
         canvas.style.width = cssW + "px";
       }
     }
-    const w = Math.max(1, Math.round((canvas.clientWidth || cssW) * dpr));
+    const w = Math.max(1, Math.round((Math.min(canvas.clientWidth || cssW, cssW)) * dpr));
     const h = Math.max(1, Math.round(cssH * dpr));
     if (w < 2 || h < 2) return false;
     if (canvas.width !== w || canvas.height !== h) {
