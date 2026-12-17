@@ -141,10 +141,13 @@ export default function Home(props) {
 
   return (
     <div className="ct-page hub-page" id="ct-home">
-      {/* Relay SSR shell title is hostname-only; emit crawl meta in the body fragment for SEO audits. */}
+      {/* Relay SSR shell title is hostname-only; emit crawl meta then hoist into <head> for Lighthouse. */}
       <title>{copy.title}</title>
       <meta name="description" content={copy.metaDesc} />
       <link rel="canonical" href="https://clevertree.net/" />
+      <script>
+        {`(function(){var d=document;var m=d.querySelector('meta[name="description"]');if(m&&m.parentNode!==d.head){d.head.appendChild(m);}var c=d.querySelector('link[rel="canonical"]');if(c&&c.parentNode!==d.head){d.head.appendChild(c);}var t=d.querySelector('#ct-home > title');if(t){var ht=d.head.querySelector('title');if(ht){ht.textContent=t.textContent;t.parentNode.removeChild(t);}else{d.head.appendChild(t);}}})();`}
+      </script>
       <link rel="stylesheet" href="/css/hub.css" />
 
       <a className="skip" href="#main">
