@@ -146,7 +146,7 @@ export default function Home(props) {
       <meta name="description" content={copy.metaDesc} />
       <link rel="canonical" href="https://clevertree.net/" />
       <script>
-        {`(function(){var d=document;var m=d.querySelector('meta[name="description"]');if(m&&m.parentNode!==d.head){d.head.appendChild(m);}var c=d.querySelector('link[rel="canonical"]');if(c&&c.parentNode!==d.head){d.head.appendChild(c);}var t=d.querySelector('#ct-home > title');if(t){var ht=d.head.querySelector('title');if(ht){ht.textContent=t.textContent;t.parentNode.removeChild(t);}else{d.head.appendChild(t);}}})();`}
+        {`(function(){var d=document;function hoist(el){if(!el){return;}if(el.parentNode===d.head){return;}d.head.appendChild(el);}hoist(d.querySelector('meta[name="description"]'));hoist(d.querySelector('link[rel="canonical"]'));var t=d.querySelector('#ct-home title');if(t){var ht=d.head.querySelector('title');if(ht){ht.textContent=t.textContent;if(t.parentNode){t.parentNode.removeChild(t);}}else{d.head.appendChild(t);}}})();`}
       </script>
       <link rel="stylesheet" href="/css/hub.css" />
 
