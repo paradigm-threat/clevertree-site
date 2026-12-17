@@ -219,12 +219,11 @@
       if (typeof done === 'function') done()
       return
     }
-    var existing = global.document.querySelector('script[data-ct-grow-hill-tree="1"]')
-    if (existing) {
+    if (global.document.querySelector('script[data-ct-grow-hill-ver="6"]')) {
       var n = 0
       var t = global.setInterval(function () {
         n += 1
-        if (typeof global.growHillTree === 'function' || n > 40) {
+        if ((typeof global.growHillTree === 'function' && global.__ctGrowHillVer === 6) || n > 40) {
           global.clearInterval(t)
           if (typeof done === 'function') done()
         }
@@ -234,6 +233,7 @@
     var s = global.document.createElement('script')
     s.src = '/js/grow-hill-tree.js?v=hero6'
     s.setAttribute('data-ct-grow-hill-tree', '1')
+    s.setAttribute('data-ct-grow-hill-ver', '6')
     s.onload = function () {
       if (typeof done === 'function') done()
     }
