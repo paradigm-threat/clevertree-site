@@ -107,8 +107,8 @@ export default function ClevertreeGet() {
   }
 
   return (
-    <StyleContext src="hooks/client/theme.yaml">
-      <Home bio={bio} year="2026" chatPath="/" />
+    <StyleContext src="hooks/client/hub-theme.yaml">
+      <Home year="2026" />
     </StyleContext>
   )
 }

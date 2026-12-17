@@ -1,5 +1,5 @@
 {
-  "name": "Clevertree LLC",
+  "name": "Clevertree",
   "short_name": "Clevertree",
   "icons": [
     {
@@ -21,8 +21,9 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#082538",
-  "background_color": "#082538",
+  "theme_color": "#183C56",
+  "background_color": "#F5F9FC",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/",
+  "description": "Public AI/SI utility \u2014 education first"
 }

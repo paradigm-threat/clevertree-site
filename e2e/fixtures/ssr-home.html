@@ -1,242 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="color-scheme" content="light dark"/>
-  <title>clevertree-site — Relay</title>
-  <link rel="stylesheet" href="/assets/embed.css"/>
-  <style>html,body,#root{margin:0;height:100%;}</style>
-  <style id="relay-ssr-theme">/* relay theme: light (default) */
-.ct-action-btn{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.08);box-sizing:border-box;color:#1e293b;cursor:pointer;display:inline-flex;font-family:inherit;font-size:0.875rem;font-weight:600;gap:0.5rem;line-height:1.25rem;padding:0.625rem 1rem;text-decoration:none;}
-.ct-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;}
-.ct-badge{border-radius:9999px;font-size:0.75rem;font-weight:600;padding:0.15rem 0.6rem;text-transform:lowercase;white-space:nowrap;}
-.ct-badge-active{background-color:#22c55e;color:#052e16;}
-.ct-badge-planned{background-color:#eab308;color:#422006;}
-.ct-badge-published{background-color:#3b82f6;color:#eff6ff;}
-.ct-bio{font-size:1.125rem;line-height:1.625;margin:0 auto;text-align:center;}
-.ct-card{background-color:#ffffff;border-color:#e2e8f0;border-radius:0.5rem;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.06);box-sizing:border-box;color:#0f172a;display:flex;flex-direction:column;padding:1.5rem;}
-.ct-card-head{align-items:flex-start;display:flex;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem;}
-.ct-card-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;}
-.ct-card-title{font-size:1.25rem;font-weight:700;line-height:1.75rem;margin:0;}
-.ct-chip{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#1e293b;display:inline-flex;font-size:0.875rem;font-weight:500;gap:0.5rem;line-height:1.25rem;padding:0.375rem 0.75rem;text-decoration:none;}
-.ct-contacts{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem;}
-.ct-container{box-sizing:border-box;margin-left:auto;margin-right:auto;max-width:64rem;padding:4rem 1rem;width:100%;}
-.ct-footer{border-top-color:#e2e8f0;border-top-style:solid;border-top-width:1px;font-size:0.875rem;margin-top:5rem;padding-top:2rem;text-align:center;}
-.ct-header{margin-bottom:5rem;}
-.ct-header-top{align-items:center;display:flex;flex-direction:column;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;margin-bottom:1.5rem;}
-.ct-icon-btn{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#1e293b;cursor:pointer;display:inline-flex;height:2.625rem;justify-content:center;padding:0;width:2.625rem;}
-.ct-icon-link{align-items:center;border-radius:9999px;color:#0f172a;display:inline-flex;justify-content:center;padding:0.5rem;text-decoration:none;}
-.ct-identity{align-items:center;display:flex;flex-direction:row;gap:1.5rem;justify-content:center;text-align:center;}
-.ct-identity-text{display:flex;flex-direction:column;gap:0.5rem;text-align:center;}
-.ct-lib-card{gap:0.5rem;min-height:8.375rem;padding:1rem;}
-.ct-lib-icon{color:#2563eb;display:inline-flex;}
-.ct-lib-links{display:flex;gap:0.5rem;}
-.ct-lib-mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:1.125rem;font-weight:700;}
-.ct-lib-name{align-items:center;display:flex;gap:0.75rem;}
-.ct-lib-row{align-items:center;display:flex;gap:0.75rem;justify-content:space-between;}
-.ct-libraries{display:grid;gap:1rem;grid-template-columns:1fr;}
-.ct-link{color:#0f172a;font-size:0.875rem;line-height:1.25rem;text-decoration:none;}
-.ct-link-row{align-items:center;display:inline-flex;gap:0.25rem;}
-.ct-muted{color:#64748b;}
-.ct-name{font-size:clamp(3rem, 6vw, 3.75rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin:0;}
-.ct-page{background-color:#f8fafc;color:#0f172a;min-height:100vh;}
-.ct-primary{background-color:#2563eb;border-color:#2563eb;border-width:0;box-shadow:0 4px 6px rgba(37, 99, 235, 0.25);color:#f8fafc;}
-.ct-print-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.5rem;}
-.ct-project-card{height:100%;}
-.ct-projects{display:grid;gap:1.5rem;grid-template-columns:1fr;}
-.ct-resume-grid{display:grid;font-size:0.875rem;gap:2rem;grid-template-columns:1fr;}
-.ct-secondary{background-color:#f1f5f9;color:#1e293b;}
-.ct-section{margin-bottom:3rem;}
-.ct-section-title{border-bottom-color:#e2e8f0;border-bottom-style:solid;border-bottom-width:1px;font-size:1.875rem;font-weight:700;line-height:2.25rem;margin-bottom:1.5rem;padding-bottom:0.5rem;}
-.ct-title{font-size:clamp(1.25rem, 3vw, 1.5rem);font-weight:500;margin:0;}
-body{background-color:#f8fafc;color:#0f172a;font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.5;margin:0;}
-h1{color:inherit;}
-h2{color:inherit;}
-h3{color:inherit;}
-h4{color:inherit;}
-p{color:inherit;}
-span{color:inherit;}
-a{color:inherit;}
-button{color:inherit;}
-li{color:inherit;}
-blockquote{color:inherit;}
-@media (min-width: 768px){.md\:ct-header-top-row{align-items:flex-end;flex-direction:row;}.md\:ct-identity-text-left{text-align:left;}.md\:ct-bio-left{margin-left:0;margin-right:0;text-align:left;}.md\:ct-contacts-left{justify-content:flex-start;}.md\:ct-projects-md{grid-template-columns:1fr 1fr;}.md\:ct-libraries-md{grid-template-columns:1fr 1fr;}.md\:ct-resume-md{grid-template-columns:2fr 1fr;}}
-
-/* relay theme: dark via prefers-color-scheme */
-@media (prefers-color-scheme: dark) {
-.ct-action-btn{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.08);box-sizing:border-box;color:#f8fafc;cursor:pointer;display:inline-flex;font-family:inherit;font-size:0.875rem;font-weight:600;gap:0.5rem;line-height:1.25rem;padding:0.625rem 1rem;text-decoration:none;}
-.ct-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;}
-.ct-badge{border-radius:9999px;font-size:0.75rem;font-weight:600;padding:0.15rem 0.6rem;text-transform:lowercase;white-space:nowrap;}
-.ct-badge-active{background-color:#22c55e;color:#052e16;}
-.ct-badge-planned{background-color:#eab308;color:#422006;}
-.ct-badge-published{background-color:#3b82f6;color:#eff6ff;}
-.ct-bio{font-size:1.125rem;line-height:1.625;margin:0 auto;text-align:center;}
-.ct-card{background-color:#020817;border-color:#1e293b;border-radius:0.5rem;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.06);box-sizing:border-box;color:#f8fafc;display:flex;flex-direction:column;padding:1.5rem;}
-.ct-card-head{align-items:flex-start;display:flex;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem;}
-.ct-card-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;}
-.ct-card-title{font-size:1.25rem;font-weight:700;line-height:1.75rem;margin:0;}
-.ct-chip{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#f8fafc;display:inline-flex;font-size:0.875rem;font-weight:500;gap:0.5rem;line-height:1.25rem;padding:0.375rem 0.75rem;text-decoration:none;}
-.ct-contacts{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem;}
-.ct-container{box-sizing:border-box;margin-left:auto;margin-right:auto;max-width:64rem;padding:4rem 1rem;width:100%;}
-.ct-footer{border-top-color:#1e293b;border-top-style:solid;border-top-width:1px;font-size:0.875rem;margin-top:5rem;padding-top:2rem;text-align:center;}
-.ct-header{margin-bottom:5rem;}
-.ct-header-top{align-items:center;display:flex;flex-direction:column;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;margin-bottom:1.5rem;}
-.ct-icon-btn{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#f8fafc;cursor:pointer;display:inline-flex;height:2.625rem;justify-content:center;padding:0;width:2.625rem;}
-.ct-icon-link{align-items:center;border-radius:9999px;color:#f8fafc;display:inline-flex;justify-content:center;padding:0.5rem;text-decoration:none;}
-.ct-identity{align-items:center;display:flex;flex-direction:row;gap:1.5rem;justify-content:center;text-align:center;}
-.ct-identity-text{display:flex;flex-direction:column;gap:0.5rem;text-align:center;}
-.ct-lib-card{gap:0.5rem;min-height:8.375rem;padding:1rem;}
-.ct-lib-icon{color:#3b82f6;display:inline-flex;}
-.ct-lib-links{display:flex;gap:0.5rem;}
-.ct-lib-mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:1.125rem;font-weight:700;}
-.ct-lib-name{align-items:center;display:flex;gap:0.75rem;}
-.ct-lib-row{align-items:center;display:flex;gap:0.75rem;justify-content:space-between;}
-.ct-libraries{display:grid;gap:1rem;grid-template-columns:1fr;}
-.ct-link{color:#f8fafc;font-size:0.875rem;line-height:1.25rem;text-decoration:none;}
-.ct-link-row{align-items:center;display:inline-flex;gap:0.25rem;}
-.ct-muted{color:#94a3b8;}
-.ct-name{font-size:clamp(3rem, 6vw, 3.75rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin:0;}
-.ct-page{background-color:#020817;color:#f8fafc;min-height:100vh;}
-.ct-primary{background-color:#3b82f6;border-color:#3b82f6;border-width:0;box-shadow:0 4px 6px rgba(37, 99, 235, 0.25);color:#0b1220;}
-.ct-print-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.5rem;}
-.ct-project-card{height:100%;}
-.ct-projects{display:grid;gap:1.5rem;grid-template-columns:1fr;}
-.ct-resume-grid{display:grid;font-size:0.875rem;gap:2rem;grid-template-columns:1fr;}
-.ct-secondary{background-color:#1e293b;color:#f8fafc;}
-.ct-section{margin-bottom:3rem;}
-.ct-section-title{border-bottom-color:#1e293b;border-bottom-style:solid;border-bottom-width:1px;font-size:1.875rem;font-weight:700;line-height:2.25rem;margin-bottom:1.5rem;padding-bottom:0.5rem;}
-.ct-title{font-size:clamp(1.25rem, 3vw, 1.5rem);font-weight:500;margin:0;}
-body{background-color:#020817;color:#f8fafc;font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.5;margin:0;}
-h1{color:inherit;}
-h2{color:inherit;}
-h3{color:inherit;}
-h4{color:inherit;}
-p{color:inherit;}
-span{color:inherit;}
-a{color:inherit;}
-button{color:inherit;}
-li{color:inherit;}
-blockquote{color:inherit;}
-@media (min-width: 768px){.md\:ct-header-top-row{align-items:flex-end;flex-direction:row;}.md\:ct-identity-text-left{text-align:left;}.md\:ct-bio-left{margin-left:0;margin-right:0;text-align:left;}.md\:ct-contacts-left{justify-content:flex-start;}.md\:ct-projects-md{grid-template-columns:1fr 1fr;}.md\:ct-libraries-md{grid-template-columns:1fr 1fr;}.md\:ct-resume-md{grid-template-columns:2fr 1fr;}}
-}
-
-/* relay theme: forced dark */
-html.dark .ct-action-btn{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.08);box-sizing:border-box;color:#f8fafc;cursor:pointer;display:inline-flex;font-family:inherit;font-size:0.875rem;font-weight:600;gap:0.5rem;line-height:1.25rem;padding:0.625rem 1rem;text-decoration:none;}
-html.dark .ct-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;}
-html.dark .ct-badge{border-radius:9999px;font-size:0.75rem;font-weight:600;padding:0.15rem 0.6rem;text-transform:lowercase;white-space:nowrap;}
-html.dark .ct-badge-active{background-color:#22c55e;color:#052e16;}
-html.dark .ct-badge-planned{background-color:#eab308;color:#422006;}
-html.dark .ct-badge-published{background-color:#3b82f6;color:#eff6ff;}
-html.dark .ct-bio{font-size:1.125rem;line-height:1.625;margin:0 auto;text-align:center;}
-html.dark .ct-card{background-color:#020817;border-color:#1e293b;border-radius:0.5rem;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.06);box-sizing:border-box;color:#f8fafc;display:flex;flex-direction:column;padding:1.5rem;}
-html.dark .ct-card-head{align-items:flex-start;display:flex;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem;}
-html.dark .ct-card-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;}
-html.dark .ct-card-title{font-size:1.25rem;font-weight:700;line-height:1.75rem;margin:0;}
-html.dark .ct-chip{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#f8fafc;display:inline-flex;font-size:0.875rem;font-weight:500;gap:0.5rem;line-height:1.25rem;padding:0.375rem 0.75rem;text-decoration:none;}
-html.dark .ct-contacts{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem;}
-html.dark .ct-container{box-sizing:border-box;margin-left:auto;margin-right:auto;max-width:64rem;padding:4rem 1rem;width:100%;}
-html.dark .ct-footer{border-top-color:#1e293b;border-top-style:solid;border-top-width:1px;font-size:0.875rem;margin-top:5rem;padding-top:2rem;text-align:center;}
-html.dark .ct-header{margin-bottom:5rem;}
-html.dark .ct-header-top{align-items:center;display:flex;flex-direction:column;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;margin-bottom:1.5rem;}
-html.dark .ct-icon-btn{align-items:center;background-color:#1e293b;border-color:#1e293b;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#f8fafc;cursor:pointer;display:inline-flex;height:2.625rem;justify-content:center;padding:0;width:2.625rem;}
-html.dark .ct-icon-link{align-items:center;border-radius:9999px;color:#f8fafc;display:inline-flex;justify-content:center;padding:0.5rem;text-decoration:none;}
-html.dark .ct-identity{align-items:center;display:flex;flex-direction:row;gap:1.5rem;justify-content:center;text-align:center;}
-html.dark .ct-identity-text{display:flex;flex-direction:column;gap:0.5rem;text-align:center;}
-html.dark .ct-lib-card{gap:0.5rem;min-height:8.375rem;padding:1rem;}
-html.dark .ct-lib-icon{color:#3b82f6;display:inline-flex;}
-html.dark .ct-lib-links{display:flex;gap:0.5rem;}
-html.dark .ct-lib-mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:1.125rem;font-weight:700;}
-html.dark .ct-lib-name{align-items:center;display:flex;gap:0.75rem;}
-html.dark .ct-lib-row{align-items:center;display:flex;gap:0.75rem;justify-content:space-between;}
-html.dark .ct-libraries{display:grid;gap:1rem;grid-template-columns:1fr;}
-html.dark .ct-link{color:#f8fafc;font-size:0.875rem;line-height:1.25rem;text-decoration:none;}
-html.dark .ct-link-row{align-items:center;display:inline-flex;gap:0.25rem;}
-html.dark .ct-muted{color:#94a3b8;}
-html.dark .ct-name{font-size:clamp(3rem, 6vw, 3.75rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin:0;}
-html.dark .ct-page{background-color:#020817;color:#f8fafc;min-height:100vh;}
-html.dark .ct-primary{background-color:#3b82f6;border-color:#3b82f6;border-width:0;box-shadow:0 4px 6px rgba(37, 99, 235, 0.25);color:#0b1220;}
-html.dark .ct-print-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.5rem;}
-html.dark .ct-project-card{height:100%;}
-html.dark .ct-projects{display:grid;gap:1.5rem;grid-template-columns:1fr;}
-html.dark .ct-resume-grid{display:grid;font-size:0.875rem;gap:2rem;grid-template-columns:1fr;}
-html.dark .ct-secondary{background-color:#1e293b;color:#f8fafc;}
-html.dark .ct-section{margin-bottom:3rem;}
-html.dark .ct-section-title{border-bottom-color:#1e293b;border-bottom-style:solid;border-bottom-width:1px;font-size:1.875rem;font-weight:700;line-height:2.25rem;margin-bottom:1.5rem;padding-bottom:0.5rem;}
-html.dark .ct-title{font-size:clamp(1.25rem, 3vw, 1.5rem);font-weight:500;margin:0;}
-html.dark body{background-color:#020817;color:#f8fafc;font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.5;margin:0;}
-html.dark h1{color:inherit;}
-html.dark h2{color:inherit;}
-html.dark h3{color:inherit;}
-html.dark h4{color:inherit;}
-html.dark p{color:inherit;}
-html.dark span{color:inherit;}
-html.dark a{color:inherit;}
-html.dark button{color:inherit;}
-html.dark li{color:inherit;}
-html.dark blockquote{color:inherit;}
-@media (min-width: 768px){html.dark .md\:ct-header-top-row{align-items:flex-end;flex-direction:row;}html.dark .md\:ct-identity-text-left{text-align:left;}html.dark .md\:ct-bio-left{margin-left:0;margin-right:0;text-align:left;}html.dark .md\:ct-contacts-left{justify-content:flex-start;}html.dark .md\:ct-projects-md{grid-template-columns:1fr 1fr;}html.dark .md\:ct-libraries-md{grid-template-columns:1fr 1fr;}html.dark .md\:ct-resume-md{grid-template-columns:2fr 1fr;}}
-
-/* relay theme: forced light */
-html.light .ct-action-btn{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.08);box-sizing:border-box;color:#1e293b;cursor:pointer;display:inline-flex;font-family:inherit;font-size:0.875rem;font-weight:600;gap:0.5rem;line-height:1.25rem;padding:0.625rem 1rem;text-decoration:none;}
-html.light .ct-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;}
-html.light .ct-badge{border-radius:9999px;font-size:0.75rem;font-weight:600;padding:0.15rem 0.6rem;text-transform:lowercase;white-space:nowrap;}
-html.light .ct-badge-active{background-color:#22c55e;color:#052e16;}
-html.light .ct-badge-planned{background-color:#eab308;color:#422006;}
-html.light .ct-badge-published{background-color:#3b82f6;color:#eff6ff;}
-html.light .ct-bio{font-size:1.125rem;line-height:1.625;margin:0 auto;text-align:center;}
-html.light .ct-card{background-color:#ffffff;border-color:#e2e8f0;border-radius:0.5rem;border-style:solid;border-width:1px;box-shadow:0 1px 2px rgba(15, 23, 42, 0.06);box-sizing:border-box;color:#0f172a;display:flex;flex-direction:column;padding:1.5rem;}
-html.light .ct-card-head{align-items:flex-start;display:flex;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem;}
-html.light .ct-card-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:auto;}
-html.light .ct-card-title{font-size:1.25rem;font-weight:700;line-height:1.75rem;margin:0;}
-html.light .ct-chip{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#1e293b;display:inline-flex;font-size:0.875rem;font-weight:500;gap:0.5rem;line-height:1.25rem;padding:0.375rem 0.75rem;text-decoration:none;}
-html.light .ct-contacts{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem;}
-html.light .ct-container{box-sizing:border-box;margin-left:auto;margin-right:auto;max-width:64rem;padding:4rem 1rem;width:100%;}
-html.light .ct-footer{border-top-color:#e2e8f0;border-top-style:solid;border-top-width:1px;font-size:0.875rem;margin-top:5rem;padding-top:2rem;text-align:center;}
-html.light .ct-header{margin-bottom:5rem;}
-html.light .ct-header-top{align-items:center;display:flex;flex-direction:column;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;margin-bottom:1.5rem;}
-html.light .ct-icon-btn{align-items:center;background-color:#f1f5f9;border-color:#e2e8f0;border-radius:9999px;border-style:solid;border-width:1px;box-sizing:border-box;color:#1e293b;cursor:pointer;display:inline-flex;height:2.625rem;justify-content:center;padding:0;width:2.625rem;}
-html.light .ct-icon-link{align-items:center;border-radius:9999px;color:#0f172a;display:inline-flex;justify-content:center;padding:0.5rem;text-decoration:none;}
-html.light .ct-identity{align-items:center;display:flex;flex-direction:row;gap:1.5rem;justify-content:center;text-align:center;}
-html.light .ct-identity-text{display:flex;flex-direction:column;gap:0.5rem;text-align:center;}
-html.light .ct-lib-card{gap:0.5rem;min-height:8.375rem;padding:1rem;}
-html.light .ct-lib-icon{color:#2563eb;display:inline-flex;}
-html.light .ct-lib-links{display:flex;gap:0.5rem;}
-html.light .ct-lib-mono{font-family:ui-monospace, SFMono-Regular, Menlo, monospace;font-size:1.125rem;font-weight:700;}
-html.light .ct-lib-name{align-items:center;display:flex;gap:0.75rem;}
-html.light .ct-lib-row{align-items:center;display:flex;gap:0.75rem;justify-content:space-between;}
-html.light .ct-libraries{display:grid;gap:1rem;grid-template-columns:1fr;}
-html.light .ct-link{color:#0f172a;font-size:0.875rem;line-height:1.25rem;text-decoration:none;}
-html.light .ct-link-row{align-items:center;display:inline-flex;gap:0.25rem;}
-html.light .ct-muted{color:#64748b;}
-html.light .ct-name{font-size:clamp(3rem, 6vw, 3.75rem);font-weight:800;letter-spacing:-0.04em;line-height:1;margin:0;}
-html.light .ct-page{background-color:#f8fafc;color:#0f172a;min-height:100vh;}
-html.light .ct-primary{background-color:#2563eb;border-color:#2563eb;border-width:0;box-shadow:0 4px 6px rgba(37, 99, 235, 0.25);color:#f8fafc;}
-html.light .ct-print-actions{align-items:center;display:flex;flex-wrap:wrap;gap:0.5rem;}
-html.light .ct-project-card{height:100%;}
-html.light .ct-projects{display:grid;gap:1.5rem;grid-template-columns:1fr;}
-html.light .ct-resume-grid{display:grid;font-size:0.875rem;gap:2rem;grid-template-columns:1fr;}
-html.light .ct-secondary{background-color:#f1f5f9;color:#1e293b;}
-html.light .ct-section{margin-bottom:3rem;}
-html.light .ct-section-title{border-bottom-color:#e2e8f0;border-bottom-style:solid;border-bottom-width:1px;font-size:1.875rem;font-weight:700;line-height:2.25rem;margin-bottom:1.5rem;padding-bottom:0.5rem;}
-html.light .ct-title{font-size:clamp(1.25rem, 3vw, 1.5rem);font-weight:500;margin:0;}
-html.light body{background-color:#f8fafc;color:#0f172a;font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;line-height:1.5;margin:0;}
-html.light h1{color:inherit;}
-html.light h2{color:inherit;}
-html.light h3{color:inherit;}
-html.light h4{color:inherit;}
-html.light p{color:inherit;}
-html.light span{color:inherit;}
-html.light a{color:inherit;}
-html.light button{color:inherit;}
-html.light li{color:inherit;}
-html.light blockquote{color:inherit;}
-@media (min-width: 768px){html.light .md\:ct-header-top-row{align-items:flex-end;flex-direction:row;}html.light .md\:ct-identity-text-left{text-align:left;}html.light .md\:ct-bio-left{margin-left:0;margin-right:0;text-align:left;}html.light .md\:ct-contacts-left{justify-content:flex-start;}html.light .md\:ct-projects-md{grid-template-columns:1fr 1fr;}html.light .md\:ct-libraries-md{grid-template-columns:1fr 1fr;}html.light .md\:ct-resume-md{grid-template-columns:2fr 1fr;}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clevertree | Public AI/SI utility, education first</title>
+<meta name="description" content="Clevertree is forming a nonprofit for free public AI/SI access. Explore QuizGate, forever-free Android education, and the Relay network behind the vision.">
+<link rel="canonical" href="https://clevertree.net/">
+<meta property="og:title" content="Clevertree — Intelligence as a public utility">
+<meta property="og:description" content="Our goal: AI/SI free for the public forever. Education first. Explore QuizGate and the Relay mesh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clevertree.net/">
+<meta property="og:image" content="https://clevertree.net/assets/og-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Concept illustration of a shared network connecting education, conversations, investigation and work.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Optional concept favicon and typographic wordmark for review only. Keep approved Clevertree tree mark/favicon in production unless owner replaces them. -->
+<link rel="icon" href="/logo/favicon.ico" sizes="any">
+<meta name="theme-color" content="#183C56">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/hub.css">
 </head>
 <body>
-  <div id="root" data-relay-ssr="1"><main class="ct-page" id="ct-home"><div class="ct-container"><header class="ct-header"><div class="ct-header-top md:ct-header-top-row"><div class="ct-identity"><div class="ct-tree-canvas ct-tree-logo" data-relay-park-native="ct-tree-grow" data-size="logo" aria-label="Clevertree" style="width:120px;height:120px"></div><div class="ct-identity-text md:ct-identity-text-left"><h1 id="ct-name" class="ct-name">Clevertree LLC</h1><p class="ct-muted ct-title">Software Projects</p></div></div><div class="ct-actions"><a href="/resume" class="ct-action-btn ct-secondary">Resume</a><button title="Toggle theme" type="button" class="ct-icon-btn" id="ct-theme-toggle" data-relay-hid="1"><svg height="20" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><div id="ct-print-actions" class="ct-print-actions"><a class="ct-action-btn ct-primary" href="/Ari-Asulin-Resume.pdf" download="true" title="Download PDF Resume"><svg xmlns="http://www.w3.org/2000/svg" width="16" stroke="currentColor" fill="none" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" height="16" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg><span>PDF</span></a><a class="ct-action-btn" download="true" href="/Ari-Asulin-Resume.docx" title="Download DOCX Resume"><svg viewBox="0 0 24 24" height="16" fill="none" width="16" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span>DOCX</span></a><button type="button" id="ct-print-button" class="ct-action-btn" title="Print / Save as PDF" data-relay-hid="2"><svg width="16" stroke="currentColor" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect height="8" width="12" y="14" x="6" rx="1"></rect></svg><span>Print</span></button></div></div></div><p id="ct-bio" class="ct-muted ct-bio md:ct-bio-left">I build free, high-performance open-source software. I'm a full-stack engineer with 18+ years of industry experience — equally at home in teams and working independently. Programming is a craft that rewards a creative mind. My work spans Relay, music tools, and interactive narrative.</p><div class="ct-contacts md:ct-contacts-left"><a class="ct-chip" target="_blank" href="https://clevertree.net" rel="noopener noreferrer"><svg stroke="currentColor" xmlns="http://www.w3.org/2000/svg" height="18" fill="none" width="18" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" viewBox="0 0 24 24"><circle cy="12" r="10" cx="12"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span>clevertree.net</span></a><a class="ct-chip" href="mailto:ari.asulin@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" fill="none" width="18" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" viewBox="0 0 24 24" height="18"><rect width="20" x="2" rx="2" height="16" y="4"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>ari.asulin@gmail.com</span></a><a class="ct-chip" rel="noopener noreferrer" target="_blank" href="https://github.com/clevertree"><svg viewBox="0 0 24 24" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg><span>github.com/clevertree</span></a></div></header><section class="ct-section"><h2 class="ct-section-title">Key Projects</h2><div id="ct-projects" class="ct-projects md:ct-projects-md"><div class="ct-card ct-project-card"><div class="ct-card-head"><h3 class="ct-card-title">Relay</h3><span class="ct-badge ct-badge-active">active</span></div><p class="ct-muted" style="flex-grow:1;margin-bottom:1rem;margin-top:0">AI-driven interactive book and game exploring narrative through parallax scrolling and WebGL.</p><div class="ct-card-links"><a target="_blank" href="https://github.com/clevertree/forgotten-future" rel="noopener noreferrer" class="ct-link ct-link-row"><svg stroke="currentColor" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" fill="none" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub</a><a class="ct-link ct-link-row" href="https://forgottenfuturebook.com" target="_blank" rel="noopener noreferrer"><svg fill="none" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" stroke="currentColor" width="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" height="16"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Website</a></div></div><div class="ct-card ct-project-card"><div class="ct-card-head"><h3 class="ct-card-title">Relay</h3><span class="ct-badge ct-badge-active">active</span></div><p class="ct-muted" style="flex-grow:1;margin-bottom:1rem;margin-top:0">Git-backed distributed hosting and social stack — content, search, and SSR across a mesh of peers.</p><div class="ct-card-links"><a href="https://github.com/clevertree/relay" target="_blank" class="ct-link ct-link-row" rel="noopener noreferrer"><svg stroke="currentColor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub</a><a target="_blank" href="https://relaygateway.net" rel="noopener noreferrer" class="ct-link ct-link-row"><svg width="16" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" fill="none" height="16" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Website</a></div></div><div class="ct-card ct-project-card"><div class="ct-card-head"><h3 class="ct-card-title">Project</h3><span class="ct-badge ct-badge-published">published</span></div><p class="ct-muted" style="flex-grow:1;margin-bottom:1rem;margin-top:0">Professional dental practice website featuring patient portals and appointment integration.</p><div class="ct-card-links"><a rel="noopener noreferrer" target="_blank" class="ct-link ct-link-row" href="https://skinnerfamilydental.com"><svg viewBox="0 0 24 24" fill="none" height="16" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Website</a></div></div><div class="ct-card ct-project-card"><div class="ct-card-head"><h3 class="ct-card-title">Project</h3><span class="ct-badge ct-badge-published">published</span></div><p style="flex-grow:1;margin-bottom:1rem;margin-top:0" class="ct-muted">Annual arts community hub for Savannah's historic Gordonston neighborhood.</p><div class="ct-card-links"><a rel="noopener noreferrer" href="https://gordonstonartsfair.com" class="ct-link ct-link-row" target="_blank"><svg width="16" fill="none" viewBox="0 0 24 24" height="16" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Website</a></div></div><div class="ct-card ct-project-card"><div class="ct-card-head"><h3 class="ct-card-title">Project</h3><span class="ct-badge ct-badge-active">active</span></div><p style="flex-grow:1;margin-bottom:1rem;margin-top:0" class="ct-muted">Music programming language with a Rust/WASM synthesis engine — write music as code, render in the browser or as a VST3 plugin.</p><div class="ct-card-links"><a href="https://github.com/clevertree/songwalker-core" target="_blank" class="ct-link ct-link-row" rel="noopener noreferrer"><svg stroke="currentColor" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>GitHub</a><a target="_blank" href="https://songwalker.net" rel="noopener noreferrer" class="ct-link ct-link-row"><svg width="16" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" fill="none" height="16" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>Website</a></div></div></div></section><section class="ct-section"><h2 class="ct-section-title">Published Libraries</h2><div id="ct-libraries" class="ct-libraries md:ct-libraries-md"><div class="ct-card ct-lib-card"><div class="ct-lib-row"><div class="ct-lib-name"><span class="ct-lib-icon"><svg stroke="currentColor" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" width="20" fill="none"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><span class="ct-lib-mono">hook-transpiler</span></div><div class="ct-lib-links"><a class="ct-icon-link" rel="noopener noreferrer" href="https://github.com/clevertree/hook-transpiler" title="GitHub" target="_blank"><svg width="18" stroke="currentColor" viewBox="0 0 24 24" fill="none" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a href="https://www.npmjs.com/package/%40clevertree/hook-transpiler" title="NPM" target="_blank" rel="noopener noreferrer" class="ct-icon-link"><svg viewBox="0 0 24 24" height="20" fill="none" width="20" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg></a><a href="https://crates.io/crates/relay-hook-transpiler" rel="noopener noreferrer" class="ct-icon-link" title="Crates.io" target="_blank"><svg stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></a></div></div><p style="font-size:0.875rem;margin:0" class="ct-muted">High-performance JSX/TSX transpiler optimized for Relay hooks and dynamic module injection.</p></div><div class="ct-card ct-lib-card"><div class="ct-lib-row"><div class="ct-lib-name"><span class="ct-lib-icon"><svg stroke="currentColor" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" fill="none"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><span class="ct-lib-mono">jscbridge</span></div><div class="ct-lib-links"><a target="_blank" href="https://github.com/clevertree/jscbridge" title="GitHub" class="ct-icon-link" rel="noopener noreferrer"><svg fill="none" xmlns="http://www.w3.org/2000/svg" height="18" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" width="18" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a></div></div><p class="ct-muted" style="font-size:0.875rem;margin:0">A lightweight bridge for communicating between JavaScriptCore and native environments.</p></div><div class="ct-card ct-lib-card"><div class="ct-lib-row"><div class="ct-lib-name"><span class="ct-lib-icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><span class="ct-lib-mono">md2jsx</span></div><div class="ct-lib-links"><a class="ct-icon-link" rel="noopener noreferrer" target="_blank" href="https://github.com/clevertree/md2jsx" title="GitHub"><svg fill="none" viewBox="0 0 24 24" height="18" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" xmlns="http://www.w3.org/2000/svg" width="18" stroke="currentColor"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a rel="noopener noreferrer" href="https://www.npmjs.com/package/%40clevertree/md2jsx" title="NPM" target="_blank" class="ct-icon-link"><svg stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg></a><a href="https://crates.io/crates/md2jsx" rel="noopener noreferrer" target="_blank" title="Crates.io" class="ct-icon-link"><svg fill="none" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg" height="20" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" stroke="currentColor"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></a></div></div><p style="font-size:0.875rem;margin:0" class="ct-muted">Flexible Markdown to JSX converter with support for custom React components and themes.</p></div><div class="ct-card ct-lib-card"><div class="ct-lib-row"><div class="ct-lib-name"><span class="ct-lib-icon"><svg fill="none" viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><span class="ct-lib-mono">themed-styler</span></div><div class="ct-lib-links"><a class="ct-icon-link" href="https://github.com/clevertree/themed-styler" rel="noopener noreferrer" target="_blank" title="GitHub"><svg style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" stroke="currentColor" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" width="18"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a><a href="https://www.npmjs.com/package/%40clevertree/themed-styler" target="_blank" rel="noopener noreferrer" class="ct-icon-link" title="NPM"><svg stroke="currentColor" width="20" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" fill="none"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg></a><a class="ct-icon-link" target="_blank" rel="noopener noreferrer" href="https://crates.io/crates/themed-styler" title="Crates.io"><svg height="20" stroke="currentColor" style="display:inline-block;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round;stroke-width:2" fill="none" width="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></a></div></div><p style="font-size:0.875rem;margin:0" class="ct-muted">Rust-powered WASM engine for dynamic theme generation and CSS variable management.</p></div></div></section><div class="resume-section"><section class="ct-section"><h2 class="ct-section-title">Try the embeds</h2><div id="ct-resume" class="ct-resume-grid md:ct-resume-md"><div><h3 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem">Experience</h3><div style="border-left-style:solid;border-left-width:2px;margin-bottom:2rem;padding-left:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Software Contractor (Engineer II)</h4><span class="ct-secondary" style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem">June 2021 - Present</span></div><div class="ct-muted" style="font-size:0.75rem;margin-bottom:0.75rem"><strong>University of Phoenix</strong>— Phoenix, AZ</div><p style="font-size:0.875rem;line-height:1.6;margin:0" class="ct-muted">Developed applications and web pages for UofPhx, collaborating cross-functionally with stakeholders to communicate timelines and translate technical requirements into actionable tasks. Designed and implemented ReactJS components in AEM and NextJS. Partnered with QA and product teams to track ticket resolution and ensure delivery milestones were met. Guided team members on best practices while managing tech debt. Maintained AWS infrastructure and monitored user experience via FullStory, SpeechMiner, and ContentSquare.</p></div><div style="border-left-style:solid;border-left-width:2px;margin-bottom:2rem;padding-left:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Software Contractor</h4><span class="ct-secondary" style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem">June 2017 - June 2021</span></div><div style="font-size:0.75rem;margin-bottom:0.75rem" class="ct-muted"><strong>Harkins Theatres</strong>— Scottsdale, AZ</div><p class="ct-muted" style="font-size:0.875rem;line-height:1.6;margin:0">Developed Harkins.com website and mobile apps. Served as the technical liaison between IT and marketing teams, aligning stakeholder expectations with engineering capacity. Implemented features using NodeJS, PHP, MySQL, jQuery, and REST. Identified and resolved blockers to maintain stability during high-traffic events and security incidents. Managed migrations from Windows to LAMP and deployed React Native apps to Play and Apple stores.</p></div><div style="border-left-style:solid;border-left-width:2px;margin-bottom:2rem;padding-left:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Software Contractor</h4><span class="ct-secondary" style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem">Aug 2016 – Dec 2018</span></div><div style="font-size:0.75rem;margin-bottom:0.75rem" class="ct-muted"><strong>Simon Payments</strong>— Florida (Remote)</div><p style="font-size:0.875rem;line-height:1.6;margin:0" class="ct-muted">Redesigned entire payment processor in PHP including a front-end UI generating forms on the fly. Integrated APIs for processing bank transactions. Developed modules for payment, payout, and financial systems. Maintained encrypted storage, scheduling, and automation.</p></div><div style="border-left-style:solid;border-left-width:2px;margin-bottom:2rem;padding-left:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Originator and Software Engineer</h4><span class="ct-secondary" style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem">Aug 2013 – Dec 2014</span></div><div style="font-size:0.75rem;margin-bottom:0.75rem" class="ct-muted"><strong>Originate and NewAer</strong>— San Francisco, CA</div><p class="ct-muted" style="font-size:0.875rem;line-height:1.6;margin:0">Built apps for Android, iOS, WinRT, and Windows 8 desktop. Investigated proximity-based social networking technologies.</p></div><div style="border-left-style:solid;border-left-width:2px;margin-bottom:2rem;padding-left:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:space-between;margin-bottom:0.5rem"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Head of Information Technology</h4><span style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem" class="ct-secondary">May 2005 – Oct 2012</span></div><div class="ct-muted" style="font-size:0.75rem;margin-bottom:0.75rem"><strong>Etelegate</strong>— Scottsdale, AZ</div><p class="ct-muted" style="font-size:0.875rem;line-height:1.6;margin:0">Lead Developer and IT Head for a payment processor. Set realistic development milestones, communicated project status to non-technical stakeholders in clear terms, and steered the team across a 6-year roadmap. Accountable for team output and cross-department deliverables. Built financial systems, account management, and real-time data integrations with global banking.</p></div><h3 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;margin-top:2rem">Education</h3><div style="border-bottom-style:solid;border-bottom-width:1px;margin-bottom:1rem;padding-bottom:1rem"><div style="display:flex;gap:1rem;justify-content:space-between"><h4 style="font-size:1.125rem;font-weight:700;margin:0">Arizona State University</h4><span style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem" class="ct-secondary">2002 - 2008</span></div><p style="font-size:0.875rem;font-weight:600;margin:0.25rem 0">B.S. in Computer Science</p><p class="ct-muted" style="font-size:0.75rem;margin:0">Tempe, Arizona</p></div><div style="border-bottom-style:solid;border-bottom-width:1px;margin-bottom:1rem;padding-bottom:1rem"><div style="display:flex;gap:1rem;justify-content:space-between"><h4 style="font-size:1.125rem;font-weight:700;margin:0">University of Arizona</h4><span class="ct-secondary" style="border-radius:0.25rem;border-style:solid;border-width:1px;font-family:ui-monospace, monospace;font-size:0.7rem;padding:0.15rem 0.5rem">2001 - 2002</span></div><p style="font-size:0.875rem;font-weight:600;margin:0.25rem 0">Computer Science (Transferred to ASU)</p><p style="font-size:0.75rem;margin:0" class="ct-muted">Tucson, Arizona</p></div><h3 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;margin-top:2rem">Professional References</h3><div class="ct-card"><h4 style="font-size:1.125rem;font-weight:700;margin:0 0 0.25rem">Mike McDonald</h4><p style="font-size:0.75rem;font-weight:600;margin:0 0 0.5rem;text-transform:uppercase" class="ct-muted">Software Architect at Harkins Theatres</p><p style="font-size:0.75rem;margin:0 0 0.75rem" class="ct-muted">Available on request</p><blockquote style="border-left-style:solid;border-left-width:4px;font-style:italic;line-height:1.6;margin:0;padding-left:1rem" class="ct-muted">Ari is the real deal and I can't imagine a company hiring him as a developer and being dissatisfied with his work. He turned a non-functional site into a functional one. In a high-stress environment he kept his cool and was able to meet all requirements asked of him.</blockquote></div></div><div><div style="margin-bottom:1.5rem" class="ct-card"><h3 style="border-bottom-style:solid;border-bottom-width:1px;font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:0.5rem">Technical Arsenal</h3><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Programming</p><p class="ct-muted" style="font-size:0.75rem;line-height:1.6;margin:0">JavaScript/TypeScript · ReactJS · React Native · NodeJS · HTML5 &amp; CSS3 · PHP · .NET &amp; C# · SQL · Android/iOS Dev · CI/CD · API Design (REST/GraphQL)</p></div><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">AI &amp; Agents</p><p style="font-size:0.75rem;line-height:1.6;margin:0" class="ct-muted">GitHub Copilot (all models) · Prompt Engineering · Per-repo Copilot Instructions · Agentic Data Scraping &amp; Cross-referencing · Document &amp; Summary Generation · Meeting Transcript Automation · Agent-driven Infrastructure Monitoring · Context-aware Jira Ticket Management</p></div><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Leadership</p><p style="font-size:0.75rem;line-height:1.6;margin:0" class="ct-muted">Stakeholder Communication · Mentoring &amp; Coaching · Sprint Planning · Cross-team Coordination · QA &amp; Ticket Ownership · Feedback Culture</p></div><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Administration</p><p class="ct-muted" style="font-size:0.75rem;line-height:1.6;margin:0">Linux SysAdmin · Nginx / Apache · SSL Certs · AEM · AWS Lambda &amp; EC2</p></div><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Tools</p><p class="ct-muted" style="font-size:0.75rem;line-height:1.6;margin:0">Git · SSH · Bash · JetBrains IDEs · VS Code · Gimp · Kdenlive · OBS Studio · NVDA</p></div><div style="margin-bottom:1.5rem"><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Media</p><p class="ct-muted" style="font-size:0.75rem;line-height:1.6;margin:0">Video Editing · Image Creation · Music Composition · Production</p></div><div><p style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.5rem;opacity:0.8;text-transform:uppercase">Certifications</p><ul style="margin:0;padding-left:1.1rem"><li style="font-size:0.75rem;font-weight:500;margin-bottom:0.25rem">AWS Certified Cloud Practitioner</li><li style="font-size:0.75rem;font-weight:500">AWS Certified Developer</li></ul></div></div><div class="ct-card ct-secondary"><h3 style="font-size:0.75rem;font-weight:700;letter-spacing:0.08em;margin-bottom:0.75rem;text-transform:uppercase">Philosophy</h3><p style="font-size:0.75rem;font-style:italic;line-height:1.6;margin:0" class="ct-muted">Great teams thrive when communication is honest, goals are realistic, and every member feels supported.I aim to be the kindof lead who removes blockers, translates complexity, and keeps the team moving — without losing sightof the bigger picture.</p></div></div></div></section></div><footer class="ct-muted ct-footer"><p style="margin:0">© 2026 Clevertree LLC. Built with CleverScript on Relay.</p></footer></div></main></div>
-  <script type="application/json" id="relay-embed-config">{"repo":"clevertree-site","branch":"release","initialPath":"/index.md","clientHookPath":"/hooks/client/get.jsx"}</script>
-  <script type="module" src="/assets/embed.js"></script>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="wordmark" href="#top" aria-label="Clevertree home" id="ct-name">Clevertree<span aria-hidden="true">.</span>
+</a>
+<nav aria-label="Main navigation">
+<a href="#education">Education</a>
+<a href="#relay">Relay</a>
+<a href="#build">Our approach</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="header-cta" href="https://quizgate.app">Explore QuizGate <span aria-hidden="true">↗</span>
+</a>
+</div>
+</header>
+<main id="main">
+<section id="top" class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">
+<span class="dot">
+</span> Public SI utility <span class="eyebrow-sep">/</span> In formation</p>
+<h1>Intelligence as a public utility.</h1>
+<p class="hero-lead">We are forming a nonprofit to make high-quality AI/SI free for the public forever, with fees reserved for private use.</p>
+<div class="actions">
+<a class="button primary" href="https://quizgate.app">Explore QuizGate <span aria-hidden="true">↗</span>
+</a>
+<a class="text-link" href="#relay">Learn about Relay <span aria-hidden="true">↓</span>
+</a>
+</div>
+</div>
+<figure class="hero-figure">
+<img src="/assets/hero-concept.svg" width="760" height="650" alt="A concept tree network connecting learning, public rooms, investigation and a work surface.">
+<figcaption>Concept illustration — public utility vision, not a live service.</figcaption>
+</figure>
+</div>
+</section>
+<section id="mission" class="mission">
+<div class="wrap mission-grid">
+<div>
+<p class="eyebrow">01 / The public utility vision</p>
+<h2>A shared resource,<br> not a private privilege.</h2>
+</div>
+<div>
+<p class="lead">We think of intelligence like essential services such as water or electricity: something the public should be able to access. Our goal is to keep public SI channels free forever, with fees reserved for private chatbot-like use. The utility is being formed; it does not yet operate at public-service scale.</p>
+<div class="principle">
+<span>Public channels</span>
+<strong>Free forever · goal</strong>
+<span>Private use</span>
+<strong>Fees only here · goal</strong>
+</div>
+</div>
+</div>
+</section>
+<section id="education" class="education">
+<div class="wrap">
+<div class="feature">
+<div class="feature-copy">
+<p class="eyebrow">02 / Education first</p>
+<p class="product-name">QuizGate</p>
+<h2>Learning earns screen time.</h2>
+<p class="lead">QuizGate is our featured educational proof: a forever-free Android Hard quiz lock. Children earn screen time through practice. Parents keep control; Clevertree provides the lock, curricula and optional MCP connection.</p>
+<p class="feature-choice">The endpoint agent is up to you: use your own compatible AI/SI bot, even a free-tier consumer bot within its daily limits, or skip the bot and curate by hand. Clevertree does not run the agent.</p>
+<p class="feature-facts">Forever free <span>·</span> Android <span>·</span> No ads <span>·</span> No in-app purchases</p>
+<a class="button primary" href="https://quizgate.app">Explore QuizGate <span aria-hidden="true">↗</span>
+</a>
+</div>
+<figure class="feature-art">
+<img src="/assets/quizgate-concept.svg" width="440" height="310" alt="An open book leads to a clock, symbolizing practice earning time.">
+<figcaption>Concept illustration — not an app screenshot.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="relay" class="relay">
+<div class="wrap relay-grid">
+<div>
+<p class="eyebrow">03 / The shared backbone</p>
+<h2>Networks that work together.</h2>
+<p class="lead">Relay connects individual networks through real-time WebSockets. Public channels can support live curation of user content, answers and investigations, including on existing networks. QuizGate and sibling apps sit on this backbone, with git-backed hosting, server-side rendering and tips.</p>
+<a class="button outline" href="https://relaygateway.net">Learn about Relay <span aria-hidden="true">↗</span>
+</a>
+</div>
+<figure class="mesh" aria-label="Concept diagram: individual networks link through Relay via WebSockets">
+<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three individual networks link to a shared Relay backbone">
+<rect x="0" y="0" width="520" height="340" rx="18" fill="#e5f0f5"/>
+<g fill="none" stroke="#285e80" stroke-width="3" stroke-dasharray="7 8">
+<path d="M100 96L260 170L420 96M260 170V270"/>
+</g>
+<g fill="#fff" stroke="#285e80" stroke-width="2">
+<rect x="40" y="60" width="120" height="72" rx="14"/>
+<rect x="360" y="60" width="120" height="72" rx="14"/>
+<rect x="200" y="234" width="120" height="72" rx="14"/>
+</g>
+<rect x="188" y="130" width="144" height="80" rx="15" fill="#183c56"/>
+<g font-family="Lato,Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="700" fill="#183c56">
+<text x="100" y="92">Network A</text>
+<text x="420" y="92">Network B</text>
+<text x="260" y="266">Network C</text>
+<text x="100" y="113" font-size="12">Public channels</text>
+<text x="420" y="113" font-size="12">Apps &amp; tips</text>
+<text x="260" y="287" font-size="12">Existing networks</text>
+<text x="260" y="164" fill="#fff" font-size="22">Relay</text>
+<text x="260" y="185" fill="#d9e9f0" font-size="12">WebSockets</text>
+</g>
+</svg>
+<figcaption>Concept diagram — illustrative network relationships.</figcaption>
+</figure>
+</div>
+</section>
+<section id="projects" class="projects">
+<div class="wrap">
+<div class="section-intro">
+<p class="eyebrow">04 / Supporting lanes</p>
+<h2>Different ways to use a shared utility.</h2>
+<p class="lead">These projects illustrate the wider vision. They support the same public-utility direction; they are not a replacement for education as our starting point.</p>
+</div>
+<div class="lane-grid">
+<article class="lane">
+<span class="index">01 / Public conversations</span>
+<h3>Clevertree Chat</h3>
+<p>Public rooms for shared questions and SI-assisted discussion.</p>
+<a class="text-link" href="https://clevertree.chat">Open Chat <span aria-hidden="true">↗</span>
+</a>
+</article>
+<article class="lane">
+<span class="index">02 / Problem investigation</span>
+<h3>MyProblem</h3>
+<p>A lane for problem-shaped investigation and answers.</p>
+<a class="text-link" href="https://myproblem.app">Explore MyProblem <span aria-hidden="true">↗</span>
+</a>
+</article>
+<article class="lane">
+<span class="index">03 / The work surface</span>
+<h3>Clever Tree OS</h3>
+<p>SI inference-based curation of the work surface.</p>
+<a class="text-link" href="https://clevos.app">Explore ClevOS <span aria-hidden="true">↗</span>
+</a>
+</article>
+<article class="lane">
+<span class="index">04 / Investigation corpus</span>
+<h3>Paradigm Threat</h3>
+<p>An investigation corpus and park within the wider ecosystem.</p>
+<a class="text-link" href="https://paradigmthreat.net">Explore Paradigm Threat <span aria-hidden="true">↗</span>
+</a>
+</article>
+</div>
+</div>
+</section>
+<section id="build" class="build">
+<div class="wrap build-grid">
+<div>
+<p class="eyebrow">05 / How we build</p>
+<h2>Open work. Daily feedback.</h2>
+<p class="lead">We review anonymous daily stats and tips, then work toward next-day patches. Our open-source work and published libraries are part of that loop.</p>
+<a class="button outline" href="https://github.com/clevertree">GitHub <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="loop">
+<p class="eyebrow">Our daily loop</p>
+<ol>
+<li>
+<span>01</span>
+<strong>Review</strong>
+<small>Anonymous stats and tips</small>
+</li>
+<li>
+<span>02</span>
+<strong>Patch</strong>
+<small>Work toward next-day improvements</small>
+</li>
+<li>
+<span>03</span>
+<strong>Repeat</strong>
+<small>Keep learning from feedback</small>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="contact" class="contact">
+<div class="wrap contact-grid">
+<div>
+<p class="eyebrow">06 / Where we go next</p>
+<h2>Public access takes real capacity.</h2>
+<p class="lead">Limited competition among inference backends is the largest cost barrier in our plan. We are approaching providers for nonprofit partnership and capacity. Compute is not free, and the broader utility is still being formed.</p>
+<p>Interested in the work? Explore our open-source projects on GitHub. A direct partnership contact is not yet listed.</p>
+<a class="button light" href="https://github.com/clevertree">GitHub <span aria-hidden="true">↗</span>
+</a>
+</div>
+<aside class="status">
+<p class="eyebrow">Current status</p>
+<h3>Products today. A nonprofit in formation.</h3>
+<p>Clevertree LLC (Georgia) ships products today. A broader public-utility nonprofit is being formed. A separate educational nonprofit for QuizGate is planned. No charitable status or tax-deductibility is claimed.</p>
+</aside>
+</div>
+</section>
+<section id="faq" class="faq">
+<div class="wrap faq-grid">
+<div>
+<p class="eyebrow">Common questions</p>
+<h2>Questions about the vision.</h2>
+</div>
+<div>
+<details>
+<summary>Is Clevertree a nonprofit today?</summary>
+<p>No. Clevertree LLC, based in Georgia, ships products today. A broader nonprofit public-utility effort is being formed; a separate educational nonprofit is planned for QuizGate.</p>
+</details>
+<details>
+<summary>What does public utility mean here?</summary>
+<p>The goal is free access to public SI channels, with fees only for private use. This is a vision for access, not a claim of an existing city-scale utility.</p>
+</details>
+<details>
+<summary>Is QuizGate free?</summary>
+<p>Yes. QuizGate is a forever-free Android education app with no ads or in-app purchases.</p>
+</details>
+<details>
+<summary>Who controls the AI/SI used with QuizGate?</summary>
+<p>The endpoint agent is up to you: SI, ordinary AI (such as Grok or ChatGPT, as examples only), or human intelligence—a parent curating by hand without a bot. Clevertree makes the lock, curricula and MCP connection possible; it does not run the agent. Parents retain every decision. Bot compatibility and free-tier limits vary. <a href="#why-si">Why we say AI/SI</a>.</p>
+</details>
+<details>
+<summary>What is Relay?</summary>
+<p>Relay links individual networks in real time through WebSockets, supporting public channels, tips and apps on a shared backbone.</p>
+</details>
+<details>
+<summary>Why is inference capacity important?</summary>
+<p>Limited competition among inference backends is a major cost barrier. We are seeking nonprofit partnerships and capacity, not promising unlimited free compute.</p>
+</details>
+<details>
+<summary>Why do we say AI/SI?</summary>
+<p>AI/SI introduces the idea; SI is our shorter preferred label, not an AGI claim or a requirement. Parents choose how to curate. <a href="#why-si">Read the short language note</a>.</p>
+</details>
+</div>
+</div>
+</section>
+<section id="why-si" class="why-si">
+<div class="wrap why-grid">
+<div>
+<p class="eyebrow">A note on language</p>
+<h2>Why we say AI/SI.</h2>
+</div>
+<p class="lead">We introduce AI/SI, then use SI (superintelligence or system intelligence) as a shorter preferred label: it emphasizes intelligence in a system rather than using AI as a catch-all. It is a naming choice, not a claim of AGI or a requirement for QuizGate. The endpoint agent is up to you, including no automated agent at all.</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<div class="footer-top">
+<div>
+<a class="wordmark" href="#top">Clevertree<span aria-hidden="true">.</span>
+</a>
+<p>Clevertree LLC · Built with CleverScript on Relay</p>
+</div>
+<nav aria-label="Footer navigation">
+<a href="https://github.com/clevertree">GitHub</a>
+<a href="#contact">Contact</a>
+<a href="/resume">Résumé</a>
+</nav>
+</div>
+<details class="appendix">
+<summary>For builders &amp; explorers</summary>
+<p>Published libraries: hook-transpiler · jscbridge · md2jsx · themed-styler. Explore the organization on GitHub for project information.</p>
+<p>
+<a href="https://clevertree.chat">Open Chat ↗</a>
+</p>
+</details>
+</div>
+</footer>
 </body>
 </html>

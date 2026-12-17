@@ -1,70 +1,65 @@
 /**
- * Clevertree CleverScript landmarks — SSR fixture from gateway try_ssr_client_hook.
+ * Clevertree hub landmarks — static SSR-style fixture (kit v2).
  *
- * Regenerate fixture (from relay-gateway/):
- *   CLEVERTREE_BARE=/path/to/clevertree-site.git \
- *   CLEVERTREE_WRITE_FIXTURE=/home/ari/dev/clevertree-site/e2e/fixtures/ssr-home.html \
- *   cargo test --lib ssr_clevertree_site_produces_landmarks -- --nocapture
+ * Fixture: e2e/fixtures/ssr-home.html (synced from public hub shell).
  */
 import { test, expect } from '@playwright/test'
+import path from 'path'
+import fs from 'fs'
 
-test.describe('Clevertree CleverScript SSR landmarks', () => {
-  test('no-JS shows LLC landing landmarks', async ({ browser }) => {
+const FIXTURE = path.join(__dirname, 'fixtures', 'ssr-home.html')
+
+test.describe('Clevertree hub landmarks', () => {
+  test('fixture includes SEO title and canonical', () => {
+    const html = fs.readFileSync(FIXTURE, 'utf8')
+    expect(html).toContain('<title>Clevertree | Public AI/SI utility, education first</title>')
+    expect(html).toContain('rel="canonical" href="https://clevertree.net/"')
+    expect(html).toContain('og:image')
+    expect(html).toContain('/assets/og-social.png')
+  })
+
+  test('no-JS shows hub landmarks', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false })
     const page = await context.newPage()
     await page.goto('/ssr-home.html')
-    await expect(page.locator('#ct-name')).toHaveText('Clevertree LLC')
-    await expect(page.locator('#ct-home')).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Key Projects' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Try the embeds' })).toBeVisible()
-    await expect(page.getByText('Relay').first()).toBeVisible()
-    await expect(page.getByText('Skinner Family Dental')).toHaveCount(0)
-    await expect(page.locator('#root')).toHaveAttribute('data-relay-ssr', '1')
+
+    await expect(page.locator('#ct-name')).toContainText('Clevertree')
+    await expect(page.locator('#main')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Intelligence as a public utility.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Learning earns screen time.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Networks that work together.' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Why we say AI/SI.' })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Explore QuizGate/ }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Résumé' })).toBeVisible()
+    // Embeds are not first-paint iframes
+    await expect(page.locator('iframe')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Try the embeds' })).toHaveCount(0)
     await context.close()
   })
 
-  test('theme toggle control is present for hydration', async ({ page }) => {
-    await page.goto('/ssr-home.html')
-    await expect(page.locator('#ct-theme-toggle')).toBeVisible()
-    await expect(page.locator('#ct-projects')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Resume' })).toBeVisible()
-  })
-
-  test('desktop no-JS geometry matches the production layout', async ({ browser }) => {
+  test('desktop layout: hero grid and education band', async ({ browser }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
-      colorScheme: 'dark',
-      viewport: { width: 1024, height: 900 },
+      viewport: { width: 1280, height: 900 },
     })
     const page = await context.newPage()
     await page.goto('/ssr-home.html')
 
-    const bio = page.locator('#ct-bio')
-    const projects = page.locator('#ct-projects')
-    const libraries = page.locator('#ct-libraries')
-    const body = page.locator('body')
-    const firstCard = projects.locator(':scope > *').first()
+    const hero = page.locator('.hero-grid')
+    await expect(hero).toBeVisible()
+    const columns = await hero.evaluate((el) => getComputedStyle(el).gridTemplateColumns)
+    expect(columns.split(' ').length).toBeGreaterThanOrEqual(2)
 
-    await expect(projects).toHaveCSS('grid-template-columns', /px 4\d\d(?:\.\d+)?px/)
-    await expect(bio).toHaveCSS('text-align', 'left')
-    const [bioWidth, projectWidth] = await Promise.all([
-      bio.evaluate((element) => element.getBoundingClientRect().width),
-      projects.evaluate((element) => element.getBoundingClientRect().width),
-    ])
-    expect(bioWidth).toBeGreaterThan(950)
-    expect(Math.abs(bioWidth - projectWidth)).toBeLessThan(1)
-    await expect(libraries.locator(':scope > *').first()).toHaveCSS('height', '134px')
-    await expect(firstCard).toHaveCSS(
-      'background-color',
-      await body.evaluate((element) => getComputedStyle(element).backgroundColor),
-    )
+    const education = page.locator('#education')
+    await expect(education).toBeVisible()
+    const bg = await education.evaluate((el) => getComputedStyle(el).backgroundColor)
+    expect(bg).toMatch(/rgb\(/)
     await context.close()
   })
 
-  test('mobile no-JS uses the real device viewport and one-column layout', async ({ browser }) => {
+  test('mobile layout: single column hero', async ({ browser }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
-      colorScheme: 'dark',
       viewport: { width: 390, height: 844 },
       isMobile: true,
     })
@@ -72,22 +67,20 @@ test.describe('Clevertree CleverScript SSR landmarks', () => {
     await page.goto('/ssr-home.html')
 
     await expect(page.locator('body')).toHaveCSS('width', '390px')
-    await expect(page.locator('#ct-name')).toHaveCSS('font-size', '48px')
-    await expect(page.locator('#ct-name')).toHaveCSS('line-height', '48px')
-    await expect(page.locator('#ct-projects')).toHaveCSS('grid-template-columns', '358px')
-    await expect(page.locator('#ct-bio')).toHaveCSS('width', '358px')
-    await expect(page.locator('#ct-bio')).toHaveCSS('text-align', 'center')
+    const columns = await page.locator('.hero-grid').evaluate((el) => getComputedStyle(el).gridTemplateColumns)
+    // one track on mobile
+    expect(columns.split(' ').filter(Boolean).length).toBe(1)
+    await expect(page.locator('#why-si')).toBeVisible()
     await context.close()
   })
 
-  test('SSR preserves contact schemes and emits responsive theme CSS', async ({ page }) => {
+  test('FAQ and why-si are crawlable without JS', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
     await page.goto('/ssr-home.html')
-    await expect(page.locator('a[href="https://github.com/clevertree"]')).toHaveCount(1)
-    await expect(page.locator('a[href="tel:602-632-6729"]')).toHaveCount(0)
-
-    const css = await page.locator('#relay-ssr-theme').textContent()
-    expect(css).toContain('prefers-color-scheme: dark')
-    expect(css).toContain('@media (min-width: 768px)')
-    expect(css).toContain('.md\\:ct-projects-md')
+    await expect(page.getByText('Is Clevertree a nonprofit today?')).toBeVisible()
+    await expect(page.getByText('endpoint agent is up to you', { exact: false }).first()).toBeVisible()
+    await expect(page.locator('#why-si')).toContainText('AI/SI')
+    await context.close()
   })
 })

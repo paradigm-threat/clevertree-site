@@ -1,0 +1,62 @@
+# Civic hub chrome — pairs with /css/hub.css. No dark forest page background.
+themes:
+  light:
+    variables:
+      bg: "#F5F9FC"
+      foreground: "#142F43"
+      muted: "#456276"
+      primary: "#185B58"
+      primaryFg: "#FFFFFF"
+      secondary: "#E5F0F5"
+      secondaryFg: "#142F43"
+      border: "#B7CEDC"
+    breakpoints:
+      sm: "640px"
+      md: "768px"
+      lg: "1024px"
+    selectors:
+      body:
+        backgroundColor: "var(bg)"
+        color: "var(foreground)"
+        fontFamily: "Lato, Avenir Next, Segoe UI, system-ui, sans-serif"
+        lineHeight: "1.65"
+        margin: 0
+      ".ct-page":
+        backgroundColor: "var(bg)"
+        color: "var(foreground)"
+        minHeight: "100vh"
+      ".ct-sr-only":
+        position: "absolute"
+        width: "1px"
+        height: "1px"
+        padding: 0
+        margin: "-1px"
+        overflow: "hidden"
+        clip: "rect(0, 0, 0, 0)"
+        whiteSpace: "nowrap"
+        border: 0
+  dark:
+    variables:
+      bg: "#F5F9FC"
+      foreground: "#142F43"
+      muted: "#456276"
+      primary: "#185B58"
+      primaryFg: "#FFFFFF"
+      secondary: "#E5F0F5"
+      secondaryFg: "#142F43"
+      border: "#B7CEDC"
+    breakpoints:
+      sm: "640px"
+      md: "768px"
+      lg: "1024px"
+    selectors:
+      body:
+        backgroundColor: "var(bg)"
+        color: "var(foreground)"
+        fontFamily: "Lato, Avenir Next, Segoe UI, system-ui, sans-serif"
+        lineHeight: "1.65"
+        margin: 0
+      ".ct-page":
+        backgroundColor: "var(bg)"
+        color: "var(foreground)"
+        minHeight: "100vh"
