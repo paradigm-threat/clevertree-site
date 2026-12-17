@@ -370,11 +370,12 @@ themes:
         maxWidth: "120px"
         flexShrink: "0"
       ".ct-tree-hero":
-        height: "min(58vh, 680px)"
-        width: "100%"
-        minWidth: "0"
-        minHeight: "300px"
-        maxWidth: "100%"
+        # !important beats gateway-pinned TreeGrow.host inline 340×280 boxes.
+        height: "min(58vh, 680px) !important"
+        width: "100% !important"
+        minWidth: "0 !important"
+        minHeight: "300px !important"
+        maxWidth: "100% !important"
         flexShrink: "0"
         cursor: "pointer"
         borderRadius: "0"
@@ -398,11 +399,11 @@ themes:
         minWidth: "96px"
         maxWidth: "120px"
       "ct-tree-grow.ct-tree-hero":
-        height: "min(58vh, 680px)"
-        width: "100%"
-        minWidth: "0"
-        minHeight: "300px"
-        maxWidth: "100%"
+        height: "min(58vh, 680px) !important"
+        width: "100% !important"
+        minWidth: "0 !important"
+        minHeight: "300px !important"
+        maxWidth: "100% !important"
         backgroundColor: "transparent"
       "ct-tree-grow canvas":
         display: "block"
@@ -411,9 +412,9 @@ themes:
       "ct-tree-grow.ct-tree-logo canvas":
         height: "120px"
       "ct-tree-grow.ct-tree-hero canvas":
-        width: "100%"
-        height: "100%"
-        minHeight: "300px"
+        width: "100% !important"
+        height: "100% !important"
+        minHeight: "300px !important"
         backgroundColor: "transparent"
       ".ct-tree-caption":
         fontSize: "0.875rem"

@@ -128,19 +128,26 @@
     var m = measureBox(host)
     host.style.display = 'block'
     host.style.boxSizing = 'border-box'
-    host.style.width = m.box + 'px'
-    host.style.maxWidth = '100%'
-    host.style.height = m.height + 'px'
-    host.style.minHeight = m.kind === 'hero' ? '300px' : ''
-    if (m.kind === 'logo') {
-      host.style.minWidth = '96px'
-      host.style.flexShrink = '0'
-    }
     if (m.kind === 'hero') {
+      // Let theme.yaml (!important) own hero size so a gateway-pinned older
+      // host cannot shrink the tree with inline 340×280 styles.
+      host.style.width = ''
+      host.style.height = ''
       host.style.minWidth = '0'
+      host.style.maxWidth = '100%'
+      host.style.minHeight = ''
       host.style.marginLeft = '0'
       host.style.marginRight = 'auto'
       host.style.flexShrink = '0'
+    } else {
+      host.style.width = m.box + 'px'
+      host.style.maxWidth = '100%'
+      host.style.height = m.height + 'px'
+      host.style.minHeight = ''
+      if (m.kind === 'logo') {
+        host.style.minWidth = '96px'
+        host.style.flexShrink = '0'
+      }
     }
     var canvas = host.querySelector('canvas')
     if (!canvas) {
@@ -151,10 +158,19 @@
       host.appendChild(canvas)
     }
     canvas.style.display = 'block'
-    canvas.style.width = '100%'
-    canvas.style.height = '100%'
-    canvas.style.minHeight = m.kind === 'hero' ? '300px' : ''
-    host._ctTreeBox = m.box + 'x' + m.height
+    if (m.kind === 'hero') {
+      canvas.style.width = ''
+      canvas.style.height = ''
+      canvas.style.minHeight = ''
+    } else {
+      canvas.style.width = '100%'
+      canvas.style.height = m.height + 'px'
+      canvas.style.minHeight = ''
+    }
+    // Prefer measured CSS box after layout for resize comparisons.
+    var cssW = host.clientWidth || m.box
+    var cssH = host.clientHeight || m.height
+    host._ctTreeBox = cssW + 'x' + cssH
     return canvas
   }
 
