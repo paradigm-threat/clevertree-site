@@ -1,4 +1,5 @@
 import React from 'react'
+import SeoHead from 'hooks/client/components/SeoHead.jsx'
 
 /**
  * Public hub home — Clevertree kit v2 narrative.
@@ -141,13 +142,7 @@ export default function Home(props) {
 
   return (
     <div className="ct-page hub-page" id="ct-home">
-      {/* Relay SSR shell title is hostname-only; emit crawl meta then hoist into <head> for Lighthouse. */}
-      <title>{copy.title}</title>
-      <meta name="description" content={copy.metaDesc} />
-      <link rel="canonical" href="https://clevertree.net/" />
-      <script>
-        {`(function(){var d=document;function hoist(el){if(!el){return;}if(el.parentNode===d.head){return;}d.head.appendChild(el);}hoist(d.querySelector('meta[name="description"]'));hoist(d.querySelector('link[rel="canonical"]'));var t=d.querySelector('#ct-home title');if(t){var ht=d.head.querySelector('title');if(ht){ht.textContent=t.textContent;if(t.parentNode){t.parentNode.removeChild(t);}}else{d.head.appendChild(t);}}})();`}
-      </script>
+      <SeoHead title={copy.title} description={copy.metaDesc} path="/" type="website" />
       <link rel="stylesheet" href="/css/hub.css?v=btn2" />
 
       <a className="skip" href="#main">

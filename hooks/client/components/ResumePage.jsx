@@ -5,6 +5,7 @@ import Resume from 'hooks/client/components/Resume.jsx'
 import ThemeToggle from 'hooks/client/components/ThemeToggle.jsx'
 import PrintButton from 'hooks/client/components/PrintButton.jsx'
 import ChatEmbed from 'hooks/client/components/ChatEmbed.jsx'
+import SeoHead from 'hooks/client/components/SeoHead.jsx'
 import { IconGlobe, IconMail, IconGithub } from 'hooks/client/components/Icons.jsx'
 
 function ContactLink(props) {
@@ -41,6 +42,12 @@ export default function ResumePage(props) {
 
   return (
     <main className="ct-page" id="ct-resume-page">
+      <SeoHead
+        title="Ari Asulin | Software Engineer resume | Clevertree"
+        description="Resume of Ari Asulin, full-stack software engineer with 18+ years of experience building free, high-performance open-source software: MyProblem, Clevertree Chat, Relay, and QuizGate."
+        path="/resume"
+        type="profile"
+      />
       <div className="ct-container">
         <header className="ct-header">
           <div className="ct-header-top md:ct-header-top-row">
